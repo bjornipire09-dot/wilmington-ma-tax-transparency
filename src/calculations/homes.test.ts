@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { levyBase, officialClassification, townData, wilmington } from '../data'
+import { HOME_VALUE_YEAR, levyBase, officialClassification, townData, wilmington } from '../data'
 import file from '../data/homes.json'
 import { buildReceipt } from '../lib/receipt'
 import { addedTaxCents } from './budgetIncrease'
@@ -14,6 +14,7 @@ describe('property records', () => {
   it('belong to the fiscal year they are labeled with', () => {
     const state = townData.towns.find((t) => t.id === 'wilmington')!.years[data.valueYear]!
     expect(Math.abs(data.averageSingleFamily / state.averageSingleFamilyValue! - 1)).toBeLessThan(0.001)
+    expect(HOME_VALUE_YEAR).toBe(`FY${data.valueYear}`)
     const total = homes.filter((h) => h.taxClass === 'residential').reduce((s, h) => s + h.value, 0)
     // Vacant residential land is left out, so the total is a little under the state's.
     expect(total / state.residentialValue!).toBeGreaterThan(0.97)

@@ -1,8 +1,9 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
+import type { Home } from '../calculations/homes'
 import { parseAssessedValue } from '../calculations/propertyTax'
 import { FY, wilmington } from '../data'
 import type { PropertyClass } from '../types/finance'
-import { parseHash } from './router'
+import { href, parseHash } from './router'
 
 export type PresetId = 'average-home' | 'custom-home' | 'small-business' | 'custom-commercial'
 
@@ -36,9 +37,9 @@ interface PropertyState {
   typeValue: (type: PropertyClass, text: string) => void
   finishTyping: (type: PropertyClass) => void
   reset: () => void
-  /** The address the current value came from, when it was looked up. Never put in shared links. */
-  address: string | null
-  useAddress: (type: PropertyClass, value: number, address: string) => void
+  /** The property the current value came from, when it was looked up. Never put in shared links. */
+  home: Home | null
+  chooseHome: (home: Home) => void
 }
 
 const Context = createContext<PropertyState | null>(null)
@@ -52,7 +53,7 @@ function initialFromLink() {
   const parsed = parseAssessedValue(params.get('value') ?? '')
   const values = parsed.ok ? { ...DEFAULT_VALUES, [type]: parsed.value } : DEFAULT_VALUES
   const match = PRESETS.find((p) => p.type === type && p.value === values[type])
-  return { address: null as string | null, type, values, preset: match?.id ?? (type === 'residential' ? 'custom-home' : 'custom-commercial') }
+  return { home: null as Home | null, type, values, preset: match?.id ?? (type === 'residential' ? 'custom-home' : 'custom-commercial') }
 }
 
 export function PropertyProvider({ children }: { children: ReactNode }) {
@@ -73,7 +74,7 @@ export function PropertyProvider({ children }: { children: ReactNode }) {
         const preset = PRESETS.find((p) => p.id === id)!
         setDrafts((d) => ({ ...d, [preset.type]: null }))
         setState((s) => ({
-          address: null,
+          home: null,
           type: preset.type,
           preset: id,
           values: preset.value === null ? s.values : { ...s.values, [preset.type]: preset.value },
@@ -85,25 +86,35 @@ export function PropertyProvider({ children }: { children: ReactNode }) {
         if (!parsed.ok) return
         setState((s) => ({
           ...s,
-          address: s.type === type && s.values[type] !== parsed.value ? null : s.address,
+          home: s.type === type && s.values[type] !== parsed.value ? null : s.home,
           values: { ...s.values, [type]: parsed.value },
           preset: s.type === type ? (type === 'residential' ? 'custom-home' : 'custom-commercial') : s.preset,
         }))
       },
       finishTyping: (type) =>
         setDrafts((d) => (d[type] !== null && parseAssessedValue(d[type]).ok ? { ...d, [type]: null } : d)),
-      useAddress: (type, value, address) => {
+      chooseHome: (home) => {
+        const type = home.taxClass
         setDrafts((d) => ({ ...d, [type]: null }))
-        setState((s) => ({ address, type, preset: type === 'residential' ? 'custom-home' : 'custom-commercial', values: { ...s.values, [type]: value } }))
+        setState((s) => ({ home, type, preset: type === 'residential' ? 'custom-home' : 'custom-commercial', values: { ...s.values, [type]: home.value } }))
       },
       reset: () => {
         setDrafts(NO_DRAFTS)
-        setState({ address: null, type: 'residential', preset: 'average-home', values: DEFAULT_VALUES })
+        setState({ home: null, type: 'residential', preset: 'average-home', values: DEFAULT_VALUES })
       },
     }),
     [state, drafts],
   )
   return <Context.Provider value={api}>{children}</Context.Provider>
+}
+
+/** Puts a property on the receipt and goes there. The link keeps the value, so reloading the page does too. */
+export function useOpenReceipt() {
+  const { chooseHome } = useProperty()
+  return (home: Home) => {
+    chooseHome(home)
+    window.location.hash = href('receipt', { type: home.taxClass, value: home.value, section: 'receipt' })
+  }
 }
 
 export function useProperty(): PropertyState {

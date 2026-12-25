@@ -4,7 +4,8 @@ import { Receipt } from '../components/TaxReceipt/Receipt'
 import { ReceiptActions } from '../components/TaxReceipt/ReceiptActions'
 import { ValueField } from '../components/TaxReceipt/ValueField'
 import { Container, PageHeader, Segmented, SourceLink, TextLink } from '../components/ui'
-import { FY, wilmington } from '../data'
+import { zillowUrl } from '../calculations/homes'
+import { FY, HOME_VALUE_YEAR, wilmington } from '../data'
 import { cents, percent } from '../lib/format'
 import { PRESETS, useProperty } from '../lib/property'
 import { buildReceipt, PERIODS, toPeriod, type Period } from '../lib/receipt'
@@ -16,7 +17,7 @@ export default function ReceiptPage() {
   const p = useProperty()
   const value = p.values[p.type]
   const [period, setPeriod] = useState<Period>(() => toPeriod(parseHash(window.location.hash).params.get('per')))
-  const data = useMemo(() => buildReceipt(p.type, value, period, p.address), [p.type, value, period, p.address])
+  const data = useMemo(() => buildReceipt(p.type, value, period, p.home?.label), [p.type, value, period, p.home])
   const invalid = p.error(p.type) !== null
   const preset = PRESETS.find((x) => x.id === p.preset)!
 
@@ -30,7 +31,7 @@ export default function ReceiptPage() {
           <PresetPicker />
           <div>
             <ValueField type={p.type} label="Assessed value" />
-            <p className="mt-2 text-sm leading-relaxed text-muted">{p.address ? <>Assessed value on record for {p.address}. If your {FY} bill shows a different value, enter that.</> : <>{preset.note} <TextLink href={href('homes')}>Look up an address</TextLink></>}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{p.home ? <>{p.home.label}, {HOME_VALUE_YEAR} assessed value. If your bill shows a different value, enter that. <TextLink href={href('homes', { home: p.home.id })}>Compare or save this home</TextLink>{p.home.taxClass === 'residential' && <> or <TextLink href={zillowUrl(p.home)}>see it on Zillow</TextLink></>}</> : <>{preset.note} <TextLink href={href('homes')}>Look up an address</TextLink></>}</p>
           </div>
           <div>
             <p className="mb-1.5 text-sm font-semibold">Show my tax</p>
@@ -38,7 +39,7 @@ export default function ReceiptPage() {
           </div>
           <ReceiptActions data={data} disabled={invalid} onReset={() => setPeriod('year')} />
         </div>
-        <div className={`-mx-2 rounded-2xl bg-canvas px-2 py-8 transition-opacity sm:mx-0 sm:px-6 lg:-mr-6 print:bg-transparent print:p-0 ${invalid ? 'opacity-40' : ''}`}>
+        <div id="receipt" className={`scroll-mt-20 -mx-2 rounded-2xl bg-canvas px-2 py-8 transition-opacity sm:mx-0 sm:px-6 lg:-mr-6 print:bg-transparent print:p-0 ${invalid ? 'opacity-40' : ''}`}>
           <Receipt key={p.type} data={data} print />
           {invalid && <p className="mt-2 text-center text-sm font-medium">Showing the last valid value.</p>}
         </div>

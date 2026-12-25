@@ -11,6 +11,8 @@ export const townData = townsJson as TownDataset
 const { tax } = wilmington
 
 export const FY = `FY${wilmington.meta.fiscalYear}` as BudgetYear
+/** The year the single-property values in homes.json belong to. A test checks it against the file. */
+export const HOME_VALUE_YEAR = 'FY2026'
 export const PRIOR_FY = `FY${wilmington.meta.fiscalYear - 1}` as BudgetYear
 
 export const levyBase: LevyBase = {

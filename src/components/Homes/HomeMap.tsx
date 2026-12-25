@@ -237,7 +237,7 @@ export function HomeMap({ data, selected = null, saved = NONE, onSelect, still =
               <input type="range" className="range" aria-label="Year" min={FIRST_YEAR} max={lastYear} value={year} onChange={(e) => { setPlaying(false); setYear(Number(e.target.value)) }} style={{ '--fill': `${((year - FIRST_YEAR) / (lastYear - FIRST_YEAR)) * 100}%` } as React.CSSProperties} />
             </div>
           )}
-          <p className="text-sm text-muted">{mode === 'value' ? 'Tap any point to see that home. Zoom in to drag the map.' : 'Shows homes that are standing now, by the year they were built. Homes since torn down are not in the records.'}</p>
+          <p className="text-sm text-muted">{mode === 'value' ? 'Tap a house to open its receipt. Zoom in to find yours, then drag to move.' : 'Shows homes that are standing now, by the year they were built. Homes since torn down are not in the records.'}</p>
         </div>
       )}
     </div>

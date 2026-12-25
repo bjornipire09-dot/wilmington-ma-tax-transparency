@@ -5,14 +5,14 @@ import { parseAssessedValue } from '../../calculations/propertyTax'
 import { FY } from '../../data'
 import { cents, dollars, integer, percent } from '../../lib/format'
 import { homeTaxCents, type HomesData } from '../../lib/homes'
-import { useProperty } from '../../lib/property'
+import { useOpenReceipt } from '../../lib/property'
 import { href } from '../../lib/router'
 import { MAX_SAVED, useSaved } from '../../lib/saved'
 import { Roll } from '../Motion'
 import { Button, TextLink } from '../ui'
 
 export function HomeCard({ home, data }: { home: Home; data: HomesData }) {
-  const p = useProperty()
+  const openReceipt = useOpenReceipt()
   const saved = useSaved()
   const entry = saved.list.find((s) => s.id === home.id)
   const context = useMemo(() => compareHome(data.homes, home), [data, home])
@@ -48,8 +48,8 @@ export function HomeCard({ home, data }: { home: Home; data: HomesData }) {
         This is the {FY} rate applied to the {data.valueYear} value, the latest the state has released for single properties. The average single-family value rose 1.4% for {FY}. For the exact figure, see your bill or the <TextLink href="https://gis.vgsi.com/wilmingtonma/">assessors’ online database</TextLink>.
       </p>
 
-      <Button variant="primary" className="mt-5 w-full sm:w-auto" onClick={() => { p.useAddress(home.taxClass, home.value, home.label); window.location.hash = href('receipt') }}>
-        <ReceiptText size={18} aria-hidden /> Make this home’s receipt
+      <Button variant="primary" className="mt-5 w-full sm:w-auto" onClick={() => { openReceipt(home) }}>
+        <ReceiptText size={18} aria-hidden /> See this home’s receipt
       </Button>
 
       {home.taxClass === 'residential' && <Market key={home.id} home={home} entry={entry?.estimate ?? null} saved={!!entry} onEstimate={(n) => saved.setEstimate(home.id, n)} valueYear={data.valueYear} />}
