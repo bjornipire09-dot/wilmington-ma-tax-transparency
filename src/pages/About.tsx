@@ -31,7 +31,7 @@ export default function About() {
   return (
     <Container>
       <PageHeader title="About this project">
-        <p>This site turns Wilmington, Massachusetts’ {FY} budget and tax rates into something a taxpayer can use. It is an independent project, not a town website, and it should not be used in place of your actual tax bill.</p>
+        <p>This site turns Wilmington, Massachusetts’ {FY} budget and tax rates into something a taxpayer can use. It was created by Bjorni Pire as an independent project, not a town website, and it should not be used in place of your actual tax bill.</p>
       </PageHeader>
 
       <div className="space-y-16">
