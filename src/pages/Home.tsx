@@ -2,14 +2,19 @@ import { useEffect, useMemo, useState } from 'react'
 import { classifyByShift } from '../calculations/taxClassification'
 import { propertyTaxCents } from '../calculations/propertyTax'
 import { BudgetBars, ranked } from '../components/BudgetBreakdown/BudgetBars'
+import { AddressSearch } from '../components/Homes/AddressSearch'
+import { HomeMap } from '../components/Homes/HomeMap'
+import { PrivacyNote } from '../components/Homes/PrivacyNote'
 import { LevySplit } from '../components/TaxSimulator/LevySplit'
 import { OFFICIAL_SHIFT, ShiftSlider } from '../components/TaxSimulator/ShiftSlider'
 import { Roll, Words } from '../components/Motion'
 import { Receipt } from '../components/TaxReceipt/Receipt'
 import { ValueField } from '../components/TaxReceipt/ValueField'
+import { PROGRAMS } from '../components/Relief/programs'
 import { ButtonLink, Container, SectionHeading, Segmented, SourceLink, TextLink } from '../components/ui'
 import { FY, levyBase, officialClassification as official, PRIOR_FY, townData, wilmington } from '../data'
 import { cents, dollars, signedDollars } from '../lib/format'
+import { useHomes } from '../lib/homes'
 import { useGlide, useIntro, useSeen } from '../lib/motion'
 import { useProperty } from '../lib/property'
 import { buildReceipt } from '../lib/receipt'
@@ -42,11 +47,13 @@ export default function Home() {
               <ValueField key={p.type} type={p.type} label="Assessed value" introDelay={opening ? 1100 : undefined} />
               <button type="submit" className={`${opening ? 'beckon' : ''} flex min-h-13 w-full items-center justify-center rounded-lg bg-ink px-5 text-lg font-semibold text-white transition duration-150 hover:bg-[#2b3a4b] active:scale-[0.99]`}>Generate my tax receipt</button>
             </form>
-            <p className="rise [--at:960ms] mt-4 text-sm text-muted">{p.type === 'residential' ? `Starts with the average single-family home, ${dollars(tax.averageSingleFamilyValue.value)}.` : `Starts with a $1 million example property.`}</p>
+            <p className="rise [--at:960ms] mt-4 text-sm text-muted">{p.type === 'residential' ? `Starts with the average single-family home, ${dollars(tax.averageSingleFamilyValue.value)}.` : `Starts with a $1 million example property.`} Not sure of yours? <TextLink href={href('homes')}>Find it by address</TextLink></p>
           </div>
           <div className="relative -mx-5 lg:mx-0"><Receipt key={p.type} data={data} feed wait={opening} /></div>
         </Container>
       </div>
+
+      <FindHome />
 
       <Container className="space-y-20 pt-14 sm:space-y-24 sm:pt-20">
         <section ref={figures.ref} aria-label="Key figures" className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
@@ -77,6 +84,18 @@ export default function Home() {
 
         <TownPreview />
 
+        <section data-reveal className="grid gap-8 border-t border-line pt-14 lg:grid-cols-[1fr_1.35fr] lg:gap-16" aria-labelledby="home-relief">
+          <div>
+            <SectionHeading id="home-relief" title="You may be paying more than you have to">
+              <p>Seniors, veterans, surviving spouses and people who are blind can qualify for programs that lower or postpone the bill.</p>
+            </SectionHeading>
+            <ButtonLink href={href('relief')} className="mt-6">See which ones fit you</ButtonLink>
+          </div>
+          <ul data-reveal="stagger" className="divide-y divide-line self-start border-y border-line">
+            {PROGRAMS.slice(0, 4).map((r) => <li key={r.id} className="flex flex-wrap items-baseline justify-between gap-x-6 py-3"><span>{r.name}</span><span className="font-semibold">{r.amount}</span></li>)}
+          </ul>
+        </section>
+
         <section data-reveal className="border-t border-line pt-14" aria-labelledby="home-sources">
           <SectionHeading id="home-sources" title="Where the numbers come from">
             <p>
@@ -97,6 +116,27 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
       <dd className="mt-1 text-stat font-semibold">{value}</dd>
       {note && <dd className="mt-0.5 text-sm text-muted normal-nums">{note}</dd>}
     </div>
+  )
+}
+
+/** The records are only downloaded once this band is reached. */
+function FindHome() {
+  const { ref, seen } = useSeen<HTMLElement>()
+  const { data } = useHomes(seen)
+  return (
+    <section ref={ref} className="on-dark" aria-labelledby="home-find">
+      <Container className="grid items-center gap-x-14 gap-y-6 py-14 lg:grid-cols-[1fr_1.1fr] lg:py-0">
+        <div className="space-y-5 lg:py-24">
+          <SectionHeading id="home-find" title="Find any home in Wilmington">
+            <p>Each point is a home, brighter where values are higher. Look one up to see its assessed value and estimated tax, compare it with similar homes, and check its market price on Zillow.</p>
+          </SectionHeading>
+          <div className="relative z-20"><AddressSearch label="Street address" onSelect={(h) => { window.location.hash = href('homes', { home: h.id }) }} /></div>
+          <PrivacyNote />
+          <ButtonLink href={href('homes')}>Explore the full map</ButtonLink>
+        </div>
+        <div className="h-[24rem] lg:h-[40rem]">{data && <HomeMap data={data} still className="flex h-full flex-col" />}</div>
+      </Container>
+    </section>
   )
 }
 

@@ -268,6 +268,22 @@
 .range:hover::-webkit-slider-thumb, .range:active::-webkit-slider-thumb { box-shadow: 0 0 0 7px rgb(22 32 44 / 0.09); }
 .range:hover::-moz-range-thumb, .range:active::-moz-range-thumb { box-shadow: 0 0 0 7px rgb(22 32 44 / 0.09); }
 
+/* Dark bands reuse every component by swapping the tokens underneath them. */
+.on-dark {
+  --color-ink: #ffffff;
+  --color-muted: #b3bfcd;
+  --color-line: #33404f;
+  --color-canvas: #22303f;
+  --color-paper: #16202c;
+  --color-accent: #a9c1f7;
+  --color-residential: #36c79c;
+  background: #16202c;
+  color: #fff;
+}
+
+@keyframes grow { from { transform: scaleX(0); } }
+.grow-in { transform-origin: left; animation: grow 700ms var(--ease-out-soft) backwards; }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

@@ -120,6 +120,38 @@
       "fiscalYear": "FY2027",
       "kind": "press",
       "accessed": "2026-12-25"
+    },
+    "massgisParcels": {
+      "title": "Property Tax Parcels, Wilmington assessor extract",
+      "publisher": "MassGIS",
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/shapefiles/l3parcels/L3_SHP_M342_WILMINGTON.zip",
+      "fiscalYear": "FY2026 values",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "relief": {
+      "title": "Summary of Wilmington Property Tax Relief Programs",
+      "publisher": "Town of Wilmington, MA, Board of Assessors",
+      "url": "https://www.wilmingtonma.gov/DocumentCenter/View/18789/Summary-of-FY27-Wilmington-Property-Tax-Relief-Programs",
+      "fiscalYear": "FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "reliefForms": {
+      "title": "Exemption application forms",
+      "publisher": "Town of Wilmington, MA, Board of Assessors",
+      "url": "https://www.wilmingtonma.gov/680/Exemptions",
+      "fiscalYear": "FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "mgl59s59": {
+      "title": "M.G.L. c. 59, § 59: Abatements",
+      "publisher": "Massachusetts General Laws",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section59",
+      "fiscalYear": "Current law",
+      "kind": "official",
+      "accessed": "2026-12-25"
     }
   },
   "tax": {

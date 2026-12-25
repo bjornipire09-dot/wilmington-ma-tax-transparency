@@ -1,21 +1,22 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { PresetPicker } from '../components/TaxReceipt/PresetPicker'
 import { Receipt } from '../components/TaxReceipt/Receipt'
 import { ReceiptActions } from '../components/TaxReceipt/ReceiptActions'
 import { ValueField } from '../components/TaxReceipt/ValueField'
-import { Container, PageHeader, SourceLink, TextLink } from '../components/ui'
+import { Container, PageHeader, Segmented, SourceLink, TextLink } from '../components/ui'
 import { FY, wilmington } from '../data'
 import { cents, percent } from '../lib/format'
 import { PRESETS, useProperty } from '../lib/property'
-import { buildReceipt } from '../lib/receipt'
-import { href } from '../lib/router'
+import { buildReceipt, PERIODS, toPeriod, type Period } from '../lib/receipt'
+import { href, parseHash } from '../lib/router'
 
 const { tax, budget } = wilmington
 
 export default function ReceiptPage() {
   const p = useProperty()
   const value = p.values[p.type]
-  const data = useMemo(() => buildReceipt(p.type, value), [p.type, value])
+  const [period, setPeriod] = useState<Period>(() => toPeriod(parseHash(window.location.hash).params.get('per')))
+  const data = useMemo(() => buildReceipt(p.type, value, period, p.address), [p.type, value, period, p.address])
   const invalid = p.error(p.type) !== null
   const preset = PRESETS.find((x) => x.id === p.preset)!
 
@@ -29,9 +30,13 @@ export default function ReceiptPage() {
           <PresetPicker />
           <div>
             <ValueField type={p.type} label="Assessed value" />
-            <p className="mt-2 text-sm leading-relaxed text-muted">{preset.note}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{p.address ? <>Assessed value on record for {p.address}. If your {FY} bill shows a different value, enter that.</> : <>{preset.note} <TextLink href={href('homes')}>Look up an address</TextLink></>}</p>
           </div>
-          <ReceiptActions data={data} disabled={invalid} />
+          <div>
+            <p className="mb-1.5 text-sm font-semibold">Show my tax</p>
+            <Segmented label="Show my tax" value={period} onChange={setPeriod} options={(Object.keys(PERIODS) as Period[]).map((k) => ({ value: k, label: PERIODS[k].label }))} />
+          </div>
+          <ReceiptActions data={data} disabled={invalid} onReset={() => setPeriod('year')} />
         </div>
         <div className={`-mx-2 rounded-2xl bg-canvas px-2 py-8 transition-opacity sm:mx-0 sm:px-6 lg:-mr-6 print:bg-transparent print:p-0 ${invalid ? 'opacity-40' : ''}`}>
           <Receipt key={p.type} data={data} print />

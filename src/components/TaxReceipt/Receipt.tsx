@@ -1,7 +1,7 @@
 import { FY } from '../../data'
 import { cents, dollars, percent } from '../../lib/format'
 import { Roll } from '../Motion'
-import { CLASS_LABEL, RECEIPT_NOTE, type ReceiptData } from '../../lib/receipt'
+import { CLASS_LABEL, PERIODS, RECEIPT_NOTE, type ReceiptData } from '../../lib/receipt'
 
 export function Receipt({ data, feed = false, print = false, wait = false }: { data: ReceiptData; feed?: boolean; print?: boolean; wait?: boolean }) {
   return (
@@ -14,6 +14,7 @@ export function Receipt({ data, feed = false, print = false, wait = false }: { d
             <p>{FY} Municipal Budget</p>
           </header>
           <dl className="receipt-rule mt-5 space-y-1.5 pt-4">
+            {data.address && <Row label="Address" value={data.address.replace(/ \(record.*/, '')} />}
             <Row label="Property type" value={CLASS_LABEL[data.type]} />
             <Row label="Assessed value" value={dollars(data.assessedValue)} />
             <Row label="Tax rate per $1,000" value={cents(data.rateCents)} />
@@ -34,7 +35,7 @@ export function Receipt({ data, feed = false, print = false, wait = false }: { d
             </tbody>
           </table>
           <div className="receipt-rule mt-4 flex items-baseline justify-between gap-3 pt-4 font-semibold" aria-live="polite">
-            <span>ESTIMATED ANNUAL TAX</span>
+            <span>{PERIODS[data.period].total}</span>
             <span className="text-xl"><Roll>{cents(data.totalCents)}</Roll></span>
           </div>
           <p className="receipt-rule mt-4 pt-4 font-sans text-xs leading-relaxed text-muted">{RECEIPT_NOTE} Independent project, not produced by the Town.</p>
@@ -48,7 +49,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4">
       <dt>{label}</dt>
-      <dd className="font-semibold">{value}</dd>
+      <dd className="text-right font-semibold">{value}</dd>
     </div>
   )
 }

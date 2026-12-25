@@ -1,4 +1,4 @@
-import { useId, type FocusEvent } from 'react'
+import { useEffect, useId, useRef, type FocusEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { useProperty } from '../../lib/property'
 import type { PropertyClass } from '../../types/finance'
@@ -11,6 +11,11 @@ export function ValueField({ type, label, introDelay }: { type: PropertyClass; l
   const p = useProperty()
   const error = p.error(type)
   const { text, skip } = useTyped(String(p.values[type]), introDelay !== undefined, introDelay ?? 0)
+
+  // Leaving the page mid-edit counts as finishing, so the value is tidy on return.
+  const finish = useRef(p.finishTyping)
+  useEffect(() => { finish.current = p.finishTyping })
+  useEffect(() => () => finish.current(type), [type])
 
   // Arriving mid-intro shows the whole value and selects it, so typing replaces it instead of adding to it.
   function endIntro(e: FocusEvent<HTMLInputElement>) {

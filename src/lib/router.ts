@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 /** Hash routing, so the site works on any static host without server rules. */
-export const ROUTES = ['', 'receipt', 'simulator', 'budget', 'compare', 'about'] as const
+export const ROUTES = ['', 'homes', 'receipt', 'simulator', 'budget', 'compare', 'relief', 'about'] as const
 export type Route = (typeof ROUTES)[number]
 
 const subscribe = (notify: () => void) => {

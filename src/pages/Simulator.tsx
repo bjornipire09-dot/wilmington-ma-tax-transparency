@@ -2,6 +2,7 @@ import { RotateCcw } from 'lucide-react'
 import { useMemo } from 'react'
 import { classifyByShift } from '../calculations/taxClassification'
 import { FormulaWalkthrough } from '../components/EducationalSections/UnderstandingYourTaxBill'
+import { BudgetIncrease } from '../components/TaxSimulator/BudgetIncrease'
 import { ImpactPanel } from '../components/TaxSimulator/ImpactPanel'
 import { LevySplit } from '../components/TaxSimulator/LevySplit'
 import { RateChart } from '../components/TaxSimulator/RateChart'
@@ -67,6 +68,8 @@ export default function Simulator() {
           <div className="mt-6"><LevySplit official={official} scenario={scenario} /></div>
         </section>
       </div>
+
+      <BudgetIncrease />
 
       <section data-reveal="stagger" className="mt-16 grid gap-x-14 gap-y-8 border-t border-line pt-12 leading-relaxed md:grid-cols-2">
         <div>

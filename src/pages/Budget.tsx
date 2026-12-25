@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BudgetBars, ranked } from '../components/BudgetBreakdown/BudgetBars'
+import { GuessGame } from '../components/BudgetBreakdown/GuessGame'
 import { DepartmentDetail } from '../components/BudgetBreakdown/DepartmentDetail'
 import { Roll } from '../components/Motion'
 import { Container, DataTable, PageHeader, SectionHeading, SourceLink } from '../components/ui'
@@ -57,6 +58,8 @@ export default function Budget() {
           ['Published total', dollars(total), '100.0%', dollars(budget.priorTotal.value), signedDollars(change), signedPercent(change / budget.priorTotal.value)],
         ]}
       />
+
+      <GuessGame />
 
       <section data-reveal className="mt-16 border-t border-line pt-12" aria-labelledby="revenue">
         <SectionHeading id="revenue" title="Where the money comes from">

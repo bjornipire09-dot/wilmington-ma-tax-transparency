@@ -1,6 +1,6 @@
 import { FY, wilmington } from '../data'
 import { cents, dollars, longDate, percent } from './format'
-import { CLASS_LABEL, RECEIPT_NOTE, type ReceiptData } from './receipt'
+import { CLASS_LABEL, PERIODS, RECEIPT_NOTE, type ReceiptData } from './receipt'
 
 /** Draw the receipt as a one-page Letter PDF with real, selectable text. */
 export async function downloadReceiptPdf(r: ReceiptData): Promise<void> {
@@ -36,6 +36,7 @@ export async function downloadReceiptPdf(r: ReceiptData): Promise<void> {
   text(`${FY} Municipal Budget`, mid, 9, { align: 'center' })
   y += 24
   rule()
+  if (r.address) row('Address', r.address.replace(/ \(record.*/, ''))
   row('Property type', CLASS_LABEL[r.type])
   row('Assessed value', dollars(r.assessedValue))
   row('Tax rate per $1,000', cents(r.rateCents))
@@ -50,7 +51,7 @@ export async function downloadReceiptPdf(r: ReceiptData): Promise<void> {
   y += 4
   rule()
   y += 4
-  row('ESTIMATED ANNUAL TAX', cents(r.totalCents), true, 12)
+  row(PERIODS[r.period].total, cents(r.totalCents), true, 12)
   y += 4
   rule()
   doc.setFont('courier', 'normal')

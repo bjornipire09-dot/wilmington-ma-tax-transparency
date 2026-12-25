@@ -36,6 +36,9 @@ interface PropertyState {
   typeValue: (type: PropertyClass, text: string) => void
   finishTyping: (type: PropertyClass) => void
   reset: () => void
+  /** The address the current value came from, when it was looked up. Never put in shared links. */
+  address: string | null
+  useAddress: (type: PropertyClass, value: number, address: string) => void
 }
 
 const Context = createContext<PropertyState | null>(null)
@@ -49,7 +52,7 @@ function initialFromLink() {
   const parsed = parseAssessedValue(params.get('value') ?? '')
   const values = parsed.ok ? { ...DEFAULT_VALUES, [type]: parsed.value } : DEFAULT_VALUES
   const match = PRESETS.find((p) => p.type === type && p.value === values[type])
-  return { type, values, preset: match?.id ?? (type === 'residential' ? 'custom-home' : 'custom-commercial') }
+  return { address: null as string | null, type, values, preset: match?.id ?? (type === 'residential' ? 'custom-home' : 'custom-commercial') }
 }
 
 export function PropertyProvider({ children }: { children: ReactNode }) {
@@ -70,6 +73,7 @@ export function PropertyProvider({ children }: { children: ReactNode }) {
         const preset = PRESETS.find((p) => p.id === id)!
         setDrafts((d) => ({ ...d, [preset.type]: null }))
         setState((s) => ({
+          address: null,
           type: preset.type,
           preset: id,
           values: preset.value === null ? s.values : { ...s.values, [preset.type]: preset.value },
@@ -81,15 +85,20 @@ export function PropertyProvider({ children }: { children: ReactNode }) {
         if (!parsed.ok) return
         setState((s) => ({
           ...s,
+          address: s.type === type && s.values[type] !== parsed.value ? null : s.address,
           values: { ...s.values, [type]: parsed.value },
           preset: s.type === type ? (type === 'residential' ? 'custom-home' : 'custom-commercial') : s.preset,
         }))
       },
       finishTyping: (type) =>
         setDrafts((d) => (d[type] !== null && parseAssessedValue(d[type]).ok ? { ...d, [type]: null } : d)),
+      useAddress: (type, value, address) => {
+        setDrafts((d) => ({ ...d, [type]: null }))
+        setState((s) => ({ address, type, preset: type === 'residential' ? 'custom-home' : 'custom-commercial', values: { ...s.values, [type]: value } }))
+      },
       reset: () => {
         setDrafts(NO_DRAFTS)
-        setState({ type: 'residential', preset: 'average-home', values: DEFAULT_VALUES })
+        setState({ address: null, type: 'residential', preset: 'average-home', values: DEFAULT_VALUES })
       },
     }),
     [state, drafts],
