@@ -1,5 +1,6 @@
 import { FY, PRIOR_FY, wilmington } from '../../data'
 import { dollars, percent, signedDollars, signedPercent } from '../../lib/format'
+import { Roll } from '../Motion'
 import type { BudgetCategory, BudgetYear } from '../../types/finance'
 
 const total = wilmington.budget.total.value
@@ -13,7 +14,7 @@ export function DepartmentDetail({ category: c }: { category: BudgetCategory }) 
     <section aria-live="polite" aria-label={`${c.label} details`} className="rounded-xl border border-line p-5 sm:p-7">
       <div key={c.id} className="swap">
       <h2 className="text-heading">{c.label}</h2>
-      <p className="mt-3 text-[2.5rem] leading-none font-semibold tracking-[-0.03em]">{dollars(now)}</p>
+      <p className="mt-3 text-[2.5rem] leading-none font-semibold tracking-[-0.03em]"><Roll>{dollars(now)}</Roll></p>
       <p className="mt-3 text-muted">
         {percent(now / total)} of the {FY} budget. {signedDollars(now - before)} ({signedPercent((now - before) / before)}) from {PRIOR_FY}.
       </p>
@@ -29,7 +30,7 @@ export function DepartmentDetail({ category: c }: { category: BudgetCategory }) 
               <th scope="col" className="pb-1.5 pl-3 text-right font-normal">Change</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody data-reveal="stagger">
             {parts.map((p) => (
               <tr key={p.label} className="border-t border-line align-baseline">
                 <th scope="row" className="py-2 pr-3 text-left font-normal">{p.label}</th>
@@ -43,7 +44,7 @@ export function DepartmentDetail({ category: c }: { category: BudgetCategory }) 
 
       <h3 className="mt-7 text-base">Four-year history</h3>
       <table className="mt-2 w-full text-sm">
-        <tbody>
+        <tbody data-reveal="stagger">
           {YEARS.map((y) => (
             <tr key={y} className="border-t border-line align-baseline">
               <th scope="row" className="py-2 text-left font-semibold">{y}</th>

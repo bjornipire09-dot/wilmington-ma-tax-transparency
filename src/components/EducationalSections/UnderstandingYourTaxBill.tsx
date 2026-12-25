@@ -50,7 +50,7 @@ export function UnderstandingYourTaxBill() {
   return (
     <section aria-labelledby="understanding">
       <SectionHeading id="understanding" title="Understanding your tax bill" />
-      <dl className="mt-8 grid gap-x-14 gap-y-9 md:grid-cols-2">
+      <dl data-reveal="stagger" className="mt-8 grid gap-x-14 gap-y-9 md:grid-cols-2">
         {TOPICS.map((t) => (
           <div key={t.q}>
             <dt className="text-subheading font-semibold">{t.q}</dt>
@@ -75,11 +75,11 @@ export function FormulaWalkthrough() {
     ['Turn shares into rates', <>{millions(o.residentialLevy)} ÷ {dollars(r)} × 1,000 = {cents(o.residentialRateCents)}, and {millions(o.cipLevy)} ÷ {dollars(c)} × 1,000 = {cents(o.cipRateCents)}. Both match the rates published by the state.</>],
   ]
   return (
-    <section aria-labelledby="formula">
+    <section data-reveal aria-labelledby="formula">
       <SectionHeading id="formula" title="The classification formula, step by step">
         <p>This is the calculation behind the <TextLink href={href('simulator')}>simulator</TextLink>, using Wilmington’s {FY} figures.</p>
       </SectionHeading>
-      <ol className="mt-6 max-w-text space-y-5">
+      <ol data-reveal="stagger" className="mt-6 max-w-text space-y-5">
         {steps.map(([title, body], i) => (
           <li key={title} className="grid grid-cols-[2rem_1fr]">
             <span aria-hidden className="font-semibold text-muted">{i + 1}.</span>

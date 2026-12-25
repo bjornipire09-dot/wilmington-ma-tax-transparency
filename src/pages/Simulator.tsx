@@ -32,7 +32,7 @@ export default function Simulator() {
         <p>Each year the Select Board decides how to split the property tax levy between homes and businesses. Move the slider to see what a different vote would mean for each. The town collects the same {dollars(levyBase.totalLevy)} every time.</p>
       </PageHeader>
 
-      <section aria-label="Choose a scenario" className="rounded-xl bg-canvas p-5 sm:p-7">
+      <section data-reveal aria-label="Choose a scenario" className="rounded-xl bg-canvas p-5 sm:p-7">
         <ShiftSlider shift={shift} target={target} onChange={set} onJump={glideTo} scenario={scenario} />
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
           <p className="text-ui" role="status">
@@ -44,7 +44,7 @@ export default function Simulator() {
         </div>
       </section>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <div data-reveal="stagger" className="mt-6 grid gap-6 md:grid-cols-2">
         <ImpactPanel type="residential" assessedValue={values.residential} officialRateCents={official.residentialRateCents} scenarioRateCents={scenario.residentialRateCents}>
           <ValueField type="residential" label="Home’s assessed value" />
         </ImpactPanel>
@@ -54,13 +54,13 @@ export default function Simulator() {
       </div>
 
       <div className="mt-16 grid gap-14 lg:grid-cols-[3fr_2fr]">
-        <section aria-labelledby="rates-chart">
+        <section data-reveal aria-labelledby="rates-chart">
           <SectionHeading id="rates-chart" title="How the two rates move">
             <p>At a shift of 1.00 everyone pays {cents(classifyByShift(levyBase, 1).residentialRateCents)}. The business rate climbs faster than the home rate falls because there is about three times as much residential value as business value.</p>
           </SectionHeading>
-          <div className="mt-6"><RateChart scenario={scenario} shift={shift} /></div>
+          <div data-reveal="wipe" className="mt-6"><RateChart scenario={scenario} shift={shift} /></div>
         </section>
-        <section aria-labelledby="levy-split">
+        <section data-reveal aria-labelledby="levy-split">
           <SectionHeading id="levy-split" title="Who pays the levy">
             <p>The split changes. The total stays at {dollars(levyBase.totalLevy)}.</p>
           </SectionHeading>
@@ -68,7 +68,7 @@ export default function Simulator() {
         </section>
       </div>
 
-      <section className="mt-16 grid gap-x-14 gap-y-8 border-t border-line pt-12 leading-relaxed md:grid-cols-2">
+      <section data-reveal="stagger" className="mt-16 grid gap-x-14 gap-y-8 border-t border-line pt-12 leading-relaxed md:grid-cols-2">
         <div>
           <h2 className="text-subheading">What the residential factor means</h2>
           <p className="mt-2 text-muted">It is the fraction of an even share that homeowners pay. Residential property is {percent(levyBase.residentialValue / wilmington.tax.totalValue.value)} of Wilmington’s taxable value. With a factor of 1 it would pay that same share of the levy. At {official.residentialFactor.toFixed(4)} it pays {percent(official.residentialLevyShare)}.</p>
@@ -82,9 +82,9 @@ export default function Simulator() {
 
       <div className="mt-14 border-t border-line pt-12"><FormulaWalkthrough /></div>
 
-      <section className="mt-14 border-t border-line pt-12">
+      <section data-reveal className="mt-14 border-t border-line pt-12">
         <h2 className="text-subheading">Limits of this model</h2>
-        <ul className="mt-3 max-w-text list-disc space-y-2 pl-5 leading-relaxed text-muted">
+        <ul data-reveal="stagger" className="mt-3 max-w-text list-disc space-y-2 pl-5 leading-relaxed text-muted">
           <li>It holds the levy and every assessed value fixed. In reality a different policy could change property values and development over time.</li>
           <li>Rates are rounded to the cent, as on real bills. That rounding moves the amount collected by less than 0.05%. The levy split above uses unrounded shares and always matches the levy exactly, so it differs by a few hundred dollars from the state’s class totals, which use rounded rates.</li>
           <li>It does not model the optional open space discount, residential exemption or small commercial exemption, or anyone’s personal exemptions.</li>

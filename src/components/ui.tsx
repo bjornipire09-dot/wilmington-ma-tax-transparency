@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { wilmington } from '../data'
+import { Words } from './Motion'
 import { useMarker } from '../lib/motion'
 import type { FigureStatus } from '../types/finance'
 
@@ -25,8 +26,8 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
     <header className="no-print max-w-text pt-10 pb-8 sm:pt-14">
-      <h1 className="text-title">{title}</h1>
-      <div className="mt-4 text-lead text-muted">{children}</div>
+      <h1 className="text-title"><Words>{title}</Words></h1>
+      <div className="rise [--at:180ms] mt-4 text-lead text-muted">{children}</div>
     </header>
   )
 }

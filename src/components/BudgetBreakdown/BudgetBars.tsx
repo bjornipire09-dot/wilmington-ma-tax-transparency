@@ -13,7 +13,7 @@ const largest = ranked[0].amounts[FY]
 export function BudgetBars({ items = ranked, selected, onSelect, linkTo }: { items?: BudgetCategory[]; selected?: string; onSelect?: (id: string) => void; linkTo?: (id: string) => string }) {
   const { ref, seen } = useSeen<HTMLUListElement>()
   return (
-    <ul ref={ref} data-seen={seen} className="bars -mx-3">
+    <ul ref={ref} data-grown={seen} data-reveal="stagger" className="bars -mx-3">
       {items.map((c, i) => {
         const active = selected === c.id
         const inner = (

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BudgetBars, ranked } from '../components/BudgetBreakdown/BudgetBars'
 import { DepartmentDetail } from '../components/BudgetBreakdown/DepartmentDetail'
+import { Roll } from '../components/Motion'
 import { Container, DataTable, PageHeader, SectionHeading, SourceLink } from '../components/ui'
 import { FY, PRIOR_FY, wilmington } from '../data'
 import { dollars, percent, signedDollars, signedPercent } from '../lib/format'
@@ -31,8 +32,8 @@ export default function Budget() {
         <p>Wilmington’s {FY} budget covers July 1, 2026 to June 30, 2027. Select any category to see what is inside it.</p>
       </PageHeader>
 
-      <p className="text-figure font-semibold">{dollars(total)}</p>
-      <p className="mt-4 max-w-text leading-relaxed text-muted">
+      <p className="text-figure font-semibold"><Roll>{dollars(total)}</Roll></p>
+      <p className="rise [--at:300ms] mt-4 max-w-text leading-relaxed text-muted">
         Town Manager’s recommended budget, up {dollars(change)} ({signedPercent(change / budget.priorTotal.value)}) from {PRIOR_FY}. (<SourceLink id="budget">Budget book</SourceLink>)
       </p>
 
@@ -40,7 +41,7 @@ export default function Budget() {
         <section aria-label="Spending by category">
           <BudgetBars selected={selected} onSelect={(id) => { touched.current = true; setSelected(id) }} />
         </section>
-        <div ref={detail} className="scroll-mt-20 lg:sticky lg:top-24">
+        <div ref={detail} data-reveal className="scroll-mt-20 lg:sticky lg:top-24">
           <DepartmentDetail category={category} />
         </div>
       </div>
@@ -57,11 +58,11 @@ export default function Budget() {
         ]}
       />
 
-      <section className="mt-16 border-t border-line pt-12" aria-labelledby="revenue">
+      <section data-reveal className="mt-16 border-t border-line pt-12" aria-labelledby="revenue">
         <SectionHeading id="revenue" title="Where the money comes from">
           <p>Property tax is the main source, but not the only one.</p>
         </SectionHeading>
-        <ul ref={revenue.ref} data-seen={revenue.seen} className="bars mt-6 grid gap-x-14 gap-y-6 md:grid-cols-2">
+        <ul ref={revenue.ref} data-grown={revenue.seen} className="bars mt-6 grid gap-x-14 gap-y-6 md:grid-cols-2">
           {budget.revenue.map((r) => (
             <li key={r.label}>
               <p className="flex items-baseline justify-between gap-4"><span className="font-medium">{r.label}</span><span className="font-semibold">{dollars(r.amount)} <span className="ml-1 text-sm font-normal text-muted">{percent(r.amount / total)}</span></span></p>
@@ -72,9 +73,9 @@ export default function Budget() {
         </ul>
       </section>
 
-      <section className="mt-16 border-t border-line pt-12 leading-relaxed" aria-labelledby="budget-notes">
+      <section data-reveal className="mt-16 border-t border-line pt-12 leading-relaxed" aria-labelledby="budget-notes">
         <SectionHeading id="budget-notes" title="About these figures" />
-        <ul className="mt-4 max-w-text list-disc space-y-2 pl-5 text-muted">
+        <ul data-reveal="stagger" className="mt-4 max-w-text list-disc space-y-2 pl-5 text-muted">
           <li>These are the Town Manager’s recommended amounts, the latest version with published detail. The Town Crier reported that Town Meeting approved {dollars(budget.townMeetingTotal.value)} on May 2, 2026, which is {dollars(budget.townMeetingTotal.value - total)} ({percent((budget.townMeetingTotal.value - total) / total)}) more. We found no official department schedule for that total. (<SourceLink id="crierTM">Town Crier report</SourceLink>)</li>
           <li>The budget book’s broad “Unclassified” and “Statutory Charges” groups are split into plainer categories here. Every line item is counted once, and each category lists where it sits in the book.</li>
           <li>Categories do not capture a department’s full cost. Staff health insurance and pensions are in Employee Benefits, and school building upkeep is in Public Buildings.</li>

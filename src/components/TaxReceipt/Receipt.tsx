@@ -1,11 +1,12 @@
 import { FY } from '../../data'
 import { cents, dollars, percent } from '../../lib/format'
+import { Roll } from '../Motion'
 import { CLASS_LABEL, RECEIPT_NOTE, type ReceiptData } from '../../lib/receipt'
 
-export function Receipt({ data, feed = false, print = false }: { data: ReceiptData; feed?: boolean; print?: boolean }) {
+export function Receipt({ data, feed = false, print = false, wait = false }: { data: ReceiptData; feed?: boolean; print?: boolean; wait?: boolean }) {
   return (
     <div className={feed ? 'overflow-hidden px-3 pb-10 sm:px-6' : ''}>
-      <div className={`receipt-shadow ${feed ? 'receipt-feed' : print ? 'receipt-print' : ''}`}>
+      <div className={`receipt-shadow ${wait ? '[--at:1700ms]' : ''} ${feed ? 'receipt-feed' : print ? 'receipt-print' : ''}`}>
         <article aria-label="Property tax receipt" className="receipt-paper mx-auto w-full max-w-[27rem] px-5 pt-7 font-receipt text-[0.8125rem] leading-snug sm:px-7">
           <header className="text-center">
             <h2 className="text-lg font-semibold tracking-normal">PROPERTY TAX RECEIPT</h2>
@@ -34,7 +35,7 @@ export function Receipt({ data, feed = false, print = false }: { data: ReceiptDa
           </table>
           <div className="receipt-rule mt-4 flex items-baseline justify-between gap-3 pt-4 font-semibold" aria-live="polite">
             <span>ESTIMATED ANNUAL TAX</span>
-            <span className="text-xl">{cents(data.totalCents)}</span>
+            <span className="text-xl"><Roll>{cents(data.totalCents)}</Roll></span>
           </div>
           <p className="receipt-rule mt-4 pt-4 font-sans text-xs leading-relaxed text-muted">{RECEIPT_NOTE} Independent project, not produced by the Town.</p>
         </article>

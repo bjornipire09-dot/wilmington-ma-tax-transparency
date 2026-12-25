@@ -20,12 +20,12 @@ export function Header({ route }: { route: Route }) {
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line bg-paper">
       <Container className="flex h-16 items-center justify-between gap-6">
-        <a href={href('')} className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <img src="./favicon.svg" alt="" className="size-7" />
+        <a href={href('')} className="group flex items-center gap-2.5 font-semibold tracking-tight">
+          <img src="./favicon.svg" alt="" className="logo size-7" />
           Wilmington Tax Receipt
         </a>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul ref={ref} className="relative flex gap-1">
+          <ul ref={ref} className="nav-enter relative flex gap-1">
             {LINKS.map((l) => (
               <li key={l.label}>
                 <a
@@ -46,7 +46,7 @@ export function Header({ route }: { route: Route }) {
       </Container>
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="menu-enter absolute inset-x-0 border-b border-line bg-paper pb-3 shadow-lg lg:hidden">
-          <ul>
+          <ul className="nav-enter">
             {LINKS.map((l) => (
               <li key={l.label}>
                 <a href={href(l.route)} onClick={() => setOpen(false)} aria-current={route === l.route ? 'page' : undefined} className="block px-5 py-3 text-muted aria-[current]:font-semibold aria-[current]:text-ink sm:px-8">

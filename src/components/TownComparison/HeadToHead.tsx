@@ -27,7 +27,7 @@ export function HeadToHead({ town }: { town: Town }) {
               <th scope="col" className="pb-2 pl-3 text-right align-bottom font-semibold sm:pl-4"><Swatch className="bg-accent">{town.name}</Swatch></th>
             </tr>
           </thead>
-          <tbody>
+          <tbody data-reveal="stagger">
             {rows.map(([label, x, y]) => (
               <tr key={label} className="border-t border-line">
                 <th scope="row" className="py-3 text-left font-normal sm:text-ui">{label}</th>

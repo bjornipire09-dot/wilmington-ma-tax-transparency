@@ -25,7 +25,7 @@ export default function ReceiptPage() {
         <p>Choose a property or enter its assessed value. The receipt updates as you type, and nothing you enter leaves your browser.</p>
       </PageHeader>
       <div className="grid items-start gap-10 lg:grid-cols-[1fr_27rem] lg:gap-16">
-        <div className="no-print max-w-[34rem] space-y-6 lg:sticky lg:top-24">
+        <div className="form-enter no-print max-w-[34rem] space-y-6 lg:sticky lg:top-24">
           <PresetPicker />
           <div>
             <ValueField type={p.type} label="Assessed value" />
@@ -39,7 +39,7 @@ export default function ReceiptPage() {
         </div>
       </div>
 
-      <div className="no-print mt-16 grid gap-x-14 gap-y-8 border-t border-line pt-10 leading-relaxed md:grid-cols-2">
+      <div data-reveal="stagger" className="no-print mt-16 grid gap-x-14 gap-y-8 border-t border-line pt-10 leading-relaxed md:grid-cols-2">
         <div>
           <h2 className="text-subheading">How to read this receipt</h2>
           <p className="mt-2 text-muted">
