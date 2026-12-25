@@ -27,6 +27,7 @@ export function AddressSearch({ label, onSelect, large = false }: { label: strin
   return (
     <div className="relative" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
       <label htmlFor={id} className="block text-sm font-semibold">{label}</label>
+      <p id={`${id}-hint`} className="mt-0.5 text-sm text-muted">Select your address, then press Enter on your keyboard.</p>
       <div className={`mt-1.5 flex items-center rounded-lg border border-[#8d99a6] bg-paper focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-1 ${large ? 'h-15' : 'h-13'}`}>
         <Search size={20} aria-hidden className="ml-3.5 shrink-0 text-muted" />
         <input
@@ -37,6 +38,7 @@ export function AddressSearch({ label, onSelect, large = false }: { label: strin
           aria-expanded={show && matches.length > 0}
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
+          aria-describedby={`${id}-hint`}
           aria-activedescendant={active >= 0 && show ? `${id}-${active}` : undefined}
           autoComplete="off"
           spellCheck={false}

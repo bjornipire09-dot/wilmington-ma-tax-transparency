@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 10
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -28,6 +30,8 @@ jobs:
           # The address used in link previews. Set a repository variable named
           # SITE_URL (Settings > Secrets and variables > Actions > Variables) after moving to a custom domain.
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+      # Keeps the last few versions' files, so a phone holding the old page still finds its styles.
+      - run: sh scripts/keep_old_files.sh
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
