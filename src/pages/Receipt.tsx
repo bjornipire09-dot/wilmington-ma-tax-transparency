@@ -1,0 +1,62 @@
+import { useMemo } from 'react'
+import { PresetPicker } from '../components/TaxReceipt/PresetPicker'
+import { Receipt } from '../components/TaxReceipt/Receipt'
+import { ReceiptActions } from '../components/TaxReceipt/ReceiptActions'
+import { ValueField } from '../components/TaxReceipt/ValueField'
+import { Container, PageHeader, SourceLink, TextLink } from '../components/ui'
+import { FY, wilmington } from '../data'
+import { cents, percent } from '../lib/format'
+import { PRESETS, useProperty } from '../lib/property'
+import { buildReceipt } from '../lib/receipt'
+import { href } from '../lib/router'
+
+const { tax, budget } = wilmington
+
+export default function ReceiptPage() {
+  const p = useProperty()
+  const value = p.values[p.type]
+  const data = useMemo(() => buildReceipt(p.type, value), [p.type, value])
+  const invalid = p.error(p.type) !== null
+  const preset = PRESETS.find((x) => x.id === p.preset)!
+
+  return (
+    <Container>
+      <PageHeader title="My tax receipt">
+        <p>Choose a property or enter its assessed value. The receipt updates as you type, and nothing you enter leaves your browser.</p>
+      </PageHeader>
+      <div className="grid items-start gap-10 lg:grid-cols-[1fr_27rem] lg:gap-16">
+        <div className="no-print max-w-[34rem] space-y-6 lg:sticky lg:top-24">
+          <PresetPicker />
+          <div>
+            <ValueField type={p.type} label="Assessed value" />
+            <p className="mt-2 text-sm leading-relaxed text-muted">{preset.note}</p>
+          </div>
+          <ReceiptActions data={data} disabled={invalid} />
+        </div>
+        <div className={`-mx-2 rounded-2xl bg-canvas px-2 py-8 transition-opacity sm:mx-0 sm:px-6 lg:-mr-6 print:bg-transparent print:p-0 ${invalid ? 'opacity-40' : ''}`}>
+          <Receipt data={data} />
+          {invalid && <p className="mt-2 text-center text-sm font-medium">Showing the last valid value.</p>}
+        </div>
+      </div>
+
+      <div className="no-print mt-16 grid gap-x-14 gap-y-8 border-t border-line pt-10 leading-relaxed md:grid-cols-2">
+        <div>
+          <h2 className="text-lg">How to read this receipt</h2>
+          <p className="mt-2 text-muted">
+            Your estimated tax is your assessed value ÷ 1,000 × the {FY} rate: {cents(tax.residentialRateCents.value)} for residential property and {cents(tax.cipRateCents.value)} for commercial, industrial and personal property. (<SourceLink id="dlsRates">State rate table</SourceLink>)
+          </p>
+          <p className="mt-3 text-muted">
+            Each line is that tax multiplied by the category’s share of the town budget. Amounts are rounded to the cent, and any leftover cents go to the lines with the largest fractions, so the lines always add up to the total.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-lg">What it does not show</h2>
+          <p className="mt-2 text-muted">
+            It leaves out personal exemptions, abatements, water and sewer charges and interest. Property tax also covers only about {percent(budget.revenue[0].amount / budget.total.value, 0)} of the budget. State aid, fees and reserves pay for the rest, and some of that money is meant for a particular use, such as education aid.
+          </p>
+          <p className="mt-3"><TextLink href={href('budget')}>See what is inside each category</TextLink></p>
+        </div>
+      </div>
+    </Container>
+  )
+}

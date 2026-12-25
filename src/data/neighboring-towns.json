@@ -1,0 +1,498 @@
+{
+  "meta": {
+    "fiscalYear": 2027,
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "lastUpdated": "2026-12-25",
+    "status": "official",
+    "sources": [
+      "dlsRates",
+      "dlsValues",
+      "dlsLevies",
+      "dlsShift",
+      "dlsBills"
+    ]
+  },
+  "towns": [
+    {
+      "id": "wilmington",
+      "name": "Wilmington",
+      "note": null,
+      "years": {
+        "2022": {
+          "residentialRateCents": 1303,
+          "cipRateCents": 3006,
+          "residentialValue": 4170806153,
+          "cipValue": 1341647432,
+          "totalValue": 5512453585,
+          "totalLevy": 94675526,
+          "averageSingleFamilyValue": 543440,
+          "averageSingleFamilyBill": 7081,
+          "residentialFactor": 0.758743,
+          "cipShift": 1.75
+        },
+        "2023": {
+          "residentialRateCents": 1194,
+          "cipRateCents": 2734,
+          "residentialValue": 4783964552,
+          "cipValue": 1504279966,
+          "totalValue": 6288244518,
+          "totalLevy": 98247551,
+          "averageSingleFamilyValue": 622128,
+          "averageSingleFamilyBill": 7428,
+          "residentialFactor": 0.764168,
+          "cipShift": 1.75
+        },
+        "2024": {
+          "residentialRateCents": 1143,
+          "cipRateCents": 2623,
+          "residentialValue": 5270206822,
+          "cipValue": 1670084018,
+          "totalValue": 6940290840,
+          "totalLevy": 104044768,
+          "averageSingleFamilyValue": 683790,
+          "averageSingleFamilyBill": 7816,
+          "residentialFactor": 0.762331,
+          "cipShift": 1.75
+        },
+        "2025": {
+          "residentialRateCents": 1145,
+          "cipRateCents": 2677,
+          "residentialValue": 5443140337,
+          "cipValue": 1825750800,
+          "totalValue": 7268891137,
+          "totalLevy": 111199306,
+          "averageSingleFamilyValue": 702889,
+          "averageSingleFamilyBill": 8048,
+          "residentialFactor": 0.748433,
+          "cipShift": 1.75
+        },
+        "2026": {
+          "residentialRateCents": 1141,
+          "cipRateCents": 2625,
+          "residentialValue": 5892074587,
+          "cipValue": 1878564794,
+          "totalValue": 7770639381,
+          "totalLevy": 116540897,
+          "averageSingleFamilyValue": 759032,
+          "averageSingleFamilyBill": 8661,
+          "residentialFactor": 0.76088,
+          "cipShift": 1.74999
+        },
+        "2027": {
+          "residentialRateCents": 1167,
+          "cipRateCents": 2696,
+          "residentialValue": 6000875059,
+          "cipValue": 1940263014,
+          "totalValue": 7941138073,
+          "totalLevy": 122339703,
+          "averageSingleFamilyValue": 769849,
+          "averageSingleFamilyBill": 8984,
+          "residentialFactor": 0.757503,
+          "cipShift": 1.75
+        }
+      }
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "note": "Reading grants a means-tested senior exemption. Its average bill is net of that exemption.",
+      "years": {
+        "2022": {
+          "residentialRateCents": 1333,
+          "cipRateCents": 1355,
+          "residentialValue": 5763036819,
+          "cipValue": 436714980,
+          "totalValue": 6199751799,
+          "totalLevy": 82383721,
+          "averageSingleFamilyValue": 698675,
+          "averageSingleFamilyBill": 9313,
+          "residentialFactor": 0.998484,
+          "cipShift": 1.02001
+        },
+        "2023": {
+          "residentialRateCents": 1259,
+          "cipRateCents": 1321,
+          "residentialValue": 6325779514,
+          "cipValue": 448886768,
+          "totalValue": 6774666282,
+          "totalLevy": 85233685,
+          "averageSingleFamilyValue": 766834,
+          "averageSingleFamilyBill": 9654,
+          "residentialFactor": 0.996452,
+          "cipShift": 1.05
+        },
+        "2024": {
+          "residentialRateCents": 1172,
+          "cipRateCents": 1292,
+          "residentialValue": 7016118763,
+          "cipValue": 471230611,
+          "totalValue": 7487349374,
+          "totalLevy": 87934970,
+          "averageSingleFamilyValue": 854864,
+          "averageSingleFamilyBill": 10019,
+          "residentialFactor": 0.993284,
+          "cipShift": 1.09999
+        },
+        "2025": {
+          "residentialRateCents": 1139,
+          "cipRateCents": 1267,
+          "residentialValue": 7338981201,
+          "cipValue": 493381864,
+          "totalValue": 7832363065,
+          "totalLevy": 89392138,
+          "averageSingleFamilyValue": 890915,
+          "averageSingleFamilyBill": 10148,
+          "residentialFactor": 0.992605,
+          "cipShift": 1.11
+        },
+        "2026": {
+          "residentialRateCents": 1096,
+          "cipRateCents": 1255,
+          "residentialValue": 7768433855,
+          "cipValue": 507103022,
+          "totalValue": 8275536877,
+          "totalLevy": 91105791,
+          "averageSingleFamilyValue": 939783,
+          "averageSingleFamilyBill": 10300,
+          "residentialFactor": 0.990861,
+          "cipShift": 1.14
+        },
+        "2027": {
+          "residentialRateCents": 1119,
+          "cipRateCents": 1294,
+          "residentialValue": 8277123041,
+          "cipValue": 523853390,
+          "totalValue": 8800976431,
+          "totalLevy": 99013313,
+          "averageSingleFamilyValue": 1006981,
+          "averageSingleFamilyBill": 11268,
+          "residentialFactor": 0.990507,
+          "cipShift": 1.14999
+        }
+      }
+    },
+    {
+      "id": "north-reading",
+      "name": "North Reading",
+      "note": "North Reading uses a single tax rate for every class of property.",
+      "years": {
+        "2022": {
+          "residentialRateCents": 1500,
+          "cipRateCents": 1500,
+          "residentialValue": 3327247188,
+          "cipValue": 486753372,
+          "totalValue": 3814000560,
+          "totalLevy": 57210008,
+          "averageSingleFamilyValue": 659180,
+          "averageSingleFamilyBill": 9888,
+          "residentialFactor": 1.0,
+          "cipShift": 1.0
+        },
+        "2023": {
+          "residentialRateCents": 1399,
+          "cipRateCents": 1399,
+          "residentialValue": 3750844201,
+          "cipValue": 497268875,
+          "totalValue": 4248113076,
+          "totalLevy": 59431102,
+          "averageSingleFamilyValue": 745319,
+          "averageSingleFamilyBill": 10427,
+          "residentialFactor": 1.0,
+          "cipShift": 1.0
+        },
+        "2024": {
+          "residentialRateCents": 1321,
+          "cipRateCents": 1321,
+          "residentialValue": 4149482511,
+          "cipValue": 558949038,
+          "totalValue": 4708431549,
+          "totalLevy": 62198381,
+          "averageSingleFamilyValue": 811899,
+          "averageSingleFamilyBill": 10725,
+          "residentialFactor": 1.0,
+          "cipShift": 1.0
+        },
+        "2025": {
+          "residentialRateCents": 1306,
+          "cipRateCents": 1306,
+          "residentialValue": 4390635146,
+          "cipValue": 574545183,
+          "totalValue": 4965180329,
+          "totalLevy": 64845255,
+          "averageSingleFamilyValue": 855002,
+          "averageSingleFamilyBill": 11166,
+          "residentialFactor": 1.0,
+          "cipShift": 1.0
+        },
+        "2026": {
+          "residentialRateCents": 1302,
+          "cipRateCents": 1301,
+          "residentialValue": 4585221020,
+          "cipValue": 647453095,
+          "totalValue": 5232674115,
+          "totalLevy": 68122942,
+          "averageSingleFamilyValue": 882903,
+          "averageSingleFamilyBill": 11495,
+          "residentialFactor": 1.0,
+          "cipShift": 1.0
+        },
+        "2027": {
+          "residentialRateCents": 1280,
+          "cipRateCents": 1280,
+          "residentialValue": 4886963446,
+          "cipValue": 754982946,
+          "totalValue": 5641946392,
+          "totalLevy": 72216914,
+          "averageSingleFamilyValue": 935245,
+          "averageSingleFamilyBill": 11971,
+          "residentialFactor": 1.0,
+          "cipShift": 1.0
+        }
+      }
+    },
+    {
+      "id": "billerica",
+      "name": "Billerica",
+      "note": null,
+      "years": {
+        "2022": {
+          "residentialRateCents": 1264,
+          "cipRateCents": 2878,
+          "residentialValue": 6392995492,
+          "cipValue": 1972984542,
+          "totalValue": 8365980034,
+          "totalLevy": 137589958,
+          "averageSingleFamilyValue": 469999,
+          "averageSingleFamilyBill": 5941,
+          "residentialFactor": 0.768537,
+          "cipShift": 1.75
+        },
+        "2023": {
+          "residentialRateCents": 1187,
+          "cipRateCents": 2645,
+          "residentialValue": 7456606629,
+          "cipValue": 2135857653,
+          "totalValue": 9592464282,
+          "totalLevy": 145003356,
+          "averageSingleFamilyValue": 549316,
+          "averageSingleFamilyBill": 6520,
+          "residentialFactor": 0.785171,
+          "cipShift": 1.75
+        },
+        "2024": {
+          "residentialRateCents": 1129,
+          "cipRateCents": 2509,
+          "residentialValue": 8185690806,
+          "cipValue": 2319553171,
+          "totalValue": 10505243977,
+          "totalLevy": 150614038,
+          "averageSingleFamilyValue": 600018,
+          "averageSingleFamilyBill": 6774,
+          "residentialFactor": 0.7875,
+          "cipShift": 1.74991
+        },
+        "2025": {
+          "residentialRateCents": 1137,
+          "cipRateCents": 2527,
+          "residentialValue": 8734303003,
+          "cipValue": 2475459663,
+          "totalValue": 11209762666,
+          "totalLevy": 161863891,
+          "averageSingleFamilyValue": 632908,
+          "averageSingleFamilyBill": 7196,
+          "residentialFactor": 0.7875,
+          "cipShift": 1.74977
+        },
+        "2026": {
+          "residentialRateCents": 1161,
+          "cipRateCents": 2588,
+          "residentialValue": 8875519080,
+          "cipValue": 2542300491,
+          "totalValue": 11417819571,
+          "totalLevy": 168839513,
+          "averageSingleFamilyValue": 644586,
+          "averageSingleFamilyBill": 7484,
+          "residentialFactor": 0.7852,
+          "cipShift": 1.7499
+        },
+        "2027": {
+          "residentialRateCents": 1238,
+          "cipRateCents": 2731,
+          "residentialValue": 9142836400,
+          "cipValue": 2522609669,
+          "totalValue": 11665446069,
+          "totalLevy": 182080785,
+          "averageSingleFamilyValue": 666421,
+          "averageSingleFamilyBill": 8250,
+          "residentialFactor": 0.7931,
+          "cipShift": 1.74988
+        }
+      }
+    },
+    {
+      "id": "woburn",
+      "name": "Woburn",
+      "note": "Woburn is a city. Its City Council sets the residential factor.",
+      "years": {
+        "2022": {
+          "residentialRateCents": 934,
+          "cipRateCents": 2277,
+          "residentialValue": 6856713656,
+          "cipValue": 2579017136,
+          "totalValue": 9435730792,
+          "totalLevy": 122765926,
+          "averageSingleFamilyValue": 552426,
+          "averageSingleFamilyBill": 5160,
+          "residentialFactor": 0.717901,
+          "cipShift": 1.75
+        },
+        "2023": {
+          "residentialRateCents": 870,
+          "cipRateCents": 2114,
+          "residentialValue": 7606203283,
+          "cipValue": 2840883370,
+          "totalValue": 10447086653,
+          "totalLevy": 126230243,
+          "averageSingleFamilyValue": 611539,
+          "averageSingleFamilyBill": 5320,
+          "residentialFactor": 0.719878,
+          "cipShift": 1.75
+        },
+        "2024": {
+          "residentialRateCents": 806,
+          "cipRateCents": 1972,
+          "residentialValue": 8319811149,
+          "cipValue": 3155560364,
+          "totalValue": 11475371513,
+          "totalLevy": 129285328,
+          "averageSingleFamilyValue": 669754,
+          "averageSingleFamilyBill": 5398,
+          "residentialFactor": 0.715538,
+          "cipShift": 1.75
+        },
+        "2025": {
+          "residentialRateCents": 854,
+          "cipRateCents": 2041,
+          "residentialValue": 8784546184,
+          "cipValue": 3138461237,
+          "totalValue": 11923007421,
+          "totalLevy": 139076018,
+          "averageSingleFamilyValue": 700311,
+          "averageSingleFamilyBill": 5981,
+          "residentialFactor": 0.732048,
+          "cipShift": 1.75
+        },
+        "2026": {
+          "residentialRateCents": 915,
+          "cipRateCents": 2143,
+          "residentialValue": 9359340185,
+          "cipValue": 3154221925,
+          "totalValue": 12513562110,
+          "totalLevy": 153232939,
+          "averageSingleFamilyValue": 738200,
+          "averageSingleFamilyBill": 6755,
+          "residentialFactor": 0.747241,
+          "cipShift": 1.75
+        },
+        "2027": {
+          "residentialRateCents": 926,
+          "cipRateCents": 2156,
+          "residentialValue": 9841213058,
+          "cipValue": 3260244824,
+          "totalValue": 13101457882,
+          "totalLevy": 161420511,
+          "averageSingleFamilyValue": 772756,
+          "averageSingleFamilyBill": 7156,
+          "residentialFactor": 0.751537,
+          "cipShift": 1.75
+        }
+      }
+    },
+    {
+      "id": "burlington",
+      "name": "Burlington",
+      "note": null,
+      "years": {
+        "2022": {
+          "residentialRateCents": 995,
+          "cipRateCents": 2664,
+          "residentialValue": 4912594165,
+          "cipValue": 3037568773,
+          "totalValue": 7950162938,
+          "totalLevy": 129801144,
+          "averageSingleFamilyValue": 600512,
+          "averageSingleFamilyBill": 5975,
+          "residentialFactor": 0.609425,
+          "cipShift": 1.63167
+        },
+        "2023": {
+          "residentialRateCents": 940,
+          "cipRateCents": 2615,
+          "residentialValue": 5367998198,
+          "cipValue": 3213460170,
+          "totalValue": 8581458368,
+          "totalLevy": 134491167,
+          "averageSingleFamilyValue": 659242,
+          "averageSingleFamilyBill": 6197,
+          "residentialFactor": 0.599784,
+          "cipShift": 1.66855
+        },
+        "2024": {
+          "residentialRateCents": 894,
+          "cipRateCents": 2581,
+          "residentialValue": 5935041299,
+          "cipValue": 3436382659,
+          "totalValue": 9371423958,
+          "totalLevy": 141752306,
+          "averageSingleFamilyValue": 725782,
+          "averageSingleFamilyBill": 6488,
+          "residentialFactor": 0.591035,
+          "cipShift": 1.70633
+        },
+        "2025": {
+          "residentialRateCents": 866,
+          "cipRateCents": 2547,
+          "residentialValue": 6383275340,
+          "cipValue": 3632265530,
+          "totalValue": 10015540870,
+          "totalLevy": 147792967,
+          "averageSingleFamilyValue": 782078,
+          "averageSingleFamilyBill": 6773,
+          "residentialFactor": 0.586721,
+          "cipShift": 1.72629
+        },
+        "2026": {
+          "residentialRateCents": 869,
+          "cipRateCents": 2578,
+          "residentialValue": 6664476237,
+          "cipValue": 3804552913,
+          "totalValue": 10469029150,
+          "totalLevy": 155995673,
+          "averageSingleFamilyValue": 820280,
+          "averageSingleFamilyBill": 7128,
+          "residentialFactor": 0.583195,
+          "cipShift": 1.73012
+        },
+        "2027": {
+          "residentialRateCents": 943,
+          "cipRateCents": 2707,
+          "residentialValue": 6922399708,
+          "cipValue": 3607073842,
+          "totalValue": 10529473550,
+          "totalLevy": 162921718,
+          "averageSingleFamilyValue": 848112,
+          "averageSingleFamilyBill": 7998,
+          "residentialFactor": 0.609452,
+          "cipShift": 1.74951
+        }
+      }
+    }
+  ]
+}

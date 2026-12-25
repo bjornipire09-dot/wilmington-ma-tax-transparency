@@ -1,0 +1,1221 @@
+{
+  "meta": {
+    "municipality": "Wilmington",
+    "state": "Massachusetts",
+    "county": "Middlesex",
+    "fiscalYear": 2027,
+    "fiscalYearStart": "2026-07-01",
+    "fiscalYearEnd": "2027-06-30",
+    "lastUpdated": "2026-12-25"
+  },
+  "sources": {
+    "budget": {
+      "title": "FY2027 Annual Budget (Town Manager’s recommended budget)",
+      "publisher": "Town of Wilmington, MA",
+      "url": "https://www.wilmingtonma.gov/DocumentCenter/View/18721/FY2027-Budget",
+      "fiscalYear": "FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "manager": {
+      "title": "Town Manager’s budget message, January 26, 2026",
+      "publisher": "Town of Wilmington, MA",
+      "url": "https://www.wilmingtonma.gov/DocumentCenter/View/18719/Fy2027-Managers-Budget-Presentation",
+      "fiscalYear": "FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "warrant": {
+      "title": "Annual Town Meeting warrant, May 2, 2026",
+      "publisher": "Town of Wilmington, MA",
+      "url": "https://www.wilmingtonma.gov/DocumentCenter/View/18985/2026-Annual-Town-Meeting-Warrant-May-2-2026",
+      "fiscalYear": "FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "dlsRates": {
+      "title": "Tax Rates by Class",
+      "publisher": "Mass. DOR, Division of Local Services",
+      "url": "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=PropertyTaxInformation.taxratesbyclass.taxratesbyclass_main",
+      "fiscalYear": "FY2022–FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "dlsValues": {
+      "title": "Assessed Values by Class",
+      "publisher": "Mass. DOR, Division of Local Services",
+      "url": "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=PropertyTaxInformation.AssessedValuesbyClass.assessedvaluesbyclass",
+      "fiscalYear": "FY2022–FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "dlsLevies": {
+      "title": "Tax Levies by Class",
+      "publisher": "Mass. DOR, Division of Local Services",
+      "url": "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=PropertyTaxInformation.TaxLevies.LeviesByClass",
+      "fiscalYear": "FY2022–FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "dlsShift": {
+      "title": "CIP Tax Shift",
+      "publisher": "Mass. DOR, Division of Local Services",
+      "url": "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=Dashboard.Cat_3_Charts.CIP_Shift&islMuni=Wilmington&Fiscal_Year_Start=2022&Fiscal_Year_End=2027",
+      "fiscalYear": "FY2022–FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "dlsBills": {
+      "title": "Average Single-Family Tax Bill",
+      "publisher": "Mass. DOR, Division of Local Services",
+      "url": "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=AverageSingleTaxBill.SingleFamTaxBill_wRange",
+      "fiscalYear": "FY2022–FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "dlsParcels": {
+      "title": "LA4 Parcel Counts and Values by Use",
+      "publisher": "Mass. DOR, Division of Local Services",
+      "url": "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=PropertyTaxInformation.LA4.Parcel_counts_vals",
+      "fiscalYear": "FY2027",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "mgl40": {
+      "title": "M.G.L. c. 40, § 56: Classification percentages and residential factor",
+      "publisher": "Massachusetts General Laws",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40/Section56",
+      "fiscalYear": "Current law",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "mgl58": {
+      "title": "M.G.L. c. 58, § 1A: Minimum residential factor",
+      "publisher": "Massachusetts General Laws",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter58/Section1A",
+      "fiscalYear": "Current law",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "mgl59": {
+      "title": "M.G.L. c. 59, § 21C: Proposition 2½ levy limit",
+      "publisher": "Massachusetts General Laws",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section21C",
+      "fiscalYear": "Current law",
+      "kind": "official",
+      "accessed": "2026-12-25"
+    },
+    "crierClass": {
+      "title": "“Average residential tax bill to increase $323.60,” December 5, 2026",
+      "publisher": "Wilmington Town Crier",
+      "url": "https://homenewshere.com/wilmington_town_crier/news/article_884e9c75-7502-49a5-aee9-bca5b6f7c586.html",
+      "fiscalYear": "FY2027",
+      "kind": "press",
+      "accessed": "2026-12-25"
+    },
+    "crierTM": {
+      "title": "“Town approves $15.8M for North Wilmington Fire Substation,” May 9, 2026",
+      "publisher": "Wilmington Town Crier",
+      "url": "https://homenewshere.com/wilmington_town_crier/news/article_f836799c-0da2-4155-87f6-d9510f4cf986.html",
+      "fiscalYear": "FY2027",
+      "kind": "press",
+      "accessed": "2026-12-25"
+    }
+  },
+  "tax": {
+    "residentialRateCents": {
+      "value": 1167,
+      "status": "official",
+      "source": "dlsRates"
+    },
+    "cipRateCents": {
+      "value": 2696,
+      "status": "official",
+      "source": "dlsRates"
+    },
+    "totalLevy": {
+      "value": 122339703,
+      "status": "official",
+      "source": "dlsLevies"
+    },
+    "residentialLevy": {
+      "value": 70030212,
+      "status": "official",
+      "source": "dlsLevies"
+    },
+    "residentialValue": {
+      "value": 6000875059,
+      "status": "official",
+      "source": "dlsValues"
+    },
+    "openSpaceValue": {
+      "value": 0,
+      "status": "official",
+      "source": "dlsValues"
+    },
+    "commercialValue": {
+      "value": 245808192,
+      "status": "official",
+      "source": "dlsValues"
+    },
+    "industrialValue": {
+      "value": 1433848952,
+      "status": "official",
+      "source": "dlsValues"
+    },
+    "personalPropertyValue": {
+      "value": 260605870,
+      "status": "official",
+      "source": "dlsValues"
+    },
+    "totalValue": {
+      "value": 7941138073,
+      "status": "official",
+      "source": "dlsValues"
+    },
+    "residentialFactor": {
+      "value": 0.757503,
+      "status": "official",
+      "source": "dlsShift",
+      "note": "Also reported in the Town Crier’s account of the Select Board vote."
+    },
+    "minimumResidentialFactor": {
+      "value": 0.757502,
+      "status": "official",
+      "source": "dlsShift"
+    },
+    "cipShift": {
+      "value": 1.75,
+      "status": "official",
+      "source": "dlsShift"
+    },
+    "maximumCipShift": {
+      "value": 1.75,
+      "status": "official",
+      "source": "dlsShift"
+    },
+    "averageSingleFamilyValue": {
+      "value": 769849,
+      "status": "official",
+      "source": "dlsBills"
+    },
+    "averageSingleFamilyBill": {
+      "value": 8984,
+      "status": "official",
+      "source": "dlsBills"
+    },
+    "priorAverageSingleFamilyBill": {
+      "value": 8661,
+      "status": "official",
+      "source": "dlsBills",
+      "note": "FY2026"
+    },
+    "averageCommercialValue": {
+      "value": 1242622,
+      "status": "calculated",
+      "source": "dlsParcels",
+      "note": "$233,612,900 of commercial real estate divided by 188 parcels (use codes 300–393)."
+    }
+  },
+  "presets": {
+    "smallBusinessValue": {
+      "value": 1000000,
+      "status": "estimated",
+      "source": "dlsParcels",
+      "note": "A round example, not an official figure. The average commercial parcel in Wilmington is assessed at about $1.24 million, an average that includes large properties."
+    }
+  },
+  "budget": {
+    "sewerEnterprise": {
+      "value": 4092793,
+      "status": "official",
+      "source": "budget",
+      "note": "Separate enterprise fund paid by its users. Not part of the total."
+    },
+    "roundingNote": "The published department amounts add up to $157,191,689, one dollar more than the published total, because the budget book rounds each line to whole dollars.",
+    "total": {
+      "value": 157191688,
+      "status": "official",
+      "source": "budget",
+      "note": "Town Manager’s recommended total. It is the most recent version with published department detail."
+    },
+    "priorTotal": {
+      "value": 151984611,
+      "status": "official",
+      "source": "budget",
+      "note": "FY2026 transfer and appropriation"
+    },
+    "townMeetingTotal": {
+      "value": 157549108,
+      "status": "reported",
+      "source": "crierTM",
+      "note": "Total reported in the press for the May 2, 2026 Town Meeting vote. No official department schedule for this total was found online."
+    },
+    "yearBasis": {
+      "FY2024": "Actual expenditures",
+      "FY2025": "Actual expenditures",
+      "FY2026": "Transfer and appropriation",
+      "FY2027": "Town Manager’s recommendation"
+    },
+    "revenue": [
+      {
+        "label": "Property tax levy",
+        "amount": 123600436,
+        "note": "Budget-season estimate. The final FY2027 levy is $122,339,703."
+      },
+      {
+        "label": "State aid",
+        "amount": 16228346,
+        "note": "Includes $12.7 million in education aid."
+      },
+      {
+        "label": "Local receipts",
+        "amount": 9406525,
+        "note": "Motor vehicle excise, permits, fees, meals tax and investment income."
+      },
+      {
+        "label": "Free cash and other funds",
+        "amount": 7956381,
+        "note": "Prior-year surplus, water and other fund transfers, and cemetery funds."
+      }
+    ],
+    "categories": [
+      {
+        "id": "schools",
+        "label": "Wilmington Public Schools",
+        "group": "Education",
+        "officialCategories": "Education: School Dept",
+        "description": "Runs the town’s public schools: teachers, aides and staff, special education, transportation, supplies and programs. Health insurance, pensions and most building upkeep for school staff and buildings are budgeted in other lines.",
+        "amounts": {
+          "FY2024": 47732179,
+          "FY2025": 49409947,
+          "FY2026": 51723526,
+          "FY2027": 54276626
+        },
+        "components": [
+          {
+            "label": "Salaries",
+            "amounts": {
+              "FY2024": 37977361,
+              "FY2025": 40415860,
+              "FY2026": 41368149,
+              "FY2027": 43142467
+            }
+          },
+          {
+            "label": "Expenses",
+            "amounts": {
+              "FY2024": 9754818,
+              "FY2025": 8994086,
+              "FY2026": 10355377,
+              "FY2027": 11134159
+            }
+          }
+        ]
+      },
+      {
+        "id": "shawsheen",
+        "label": "Shawsheen Tech",
+        "group": "Education",
+        "officialCategories": "Education: Regional Vocational (Shawsheen Vocational)",
+        "description": "Wilmington’s share of the cost of Shawsheen Valley Technical High School in Billerica, a regional vocational school shared with neighboring towns. The figure is a budget allowance: the book says the final assessment had not been issued when the budget was written.",
+        "amounts": {
+          "FY2024": 7148757,
+          "FY2025": 7149625,
+          "FY2026": 7860878,
+          "FY2027": 8253922
+        },
+        "components": [
+          {
+            "label": "Regional district assessment",
+            "amounts": {
+              "FY2024": 7148757,
+              "FY2025": 7149625,
+              "FY2026": 7860878,
+              "FY2027": 8253922
+            }
+          }
+        ]
+      },
+      {
+        "id": "police",
+        "label": "Police",
+        "group": "Public safety",
+        "officialCategories": "Public Safety: Police",
+        "description": "Patrol, investigations, traffic enforcement and community policing. New cruisers and equipment replacements are paid for under capital projects.",
+        "amounts": {
+          "FY2024": 6476484,
+          "FY2025": 6639491,
+          "FY2026": 6727192,
+          "FY2027": 7034435
+        },
+        "components": [
+          {
+            "label": "Salaries, overtime and other pay",
+            "amounts": {
+              "FY2024": 6179394,
+              "FY2025": 6327658,
+              "FY2026": 6412812,
+              "FY2027": 6717255
+            }
+          },
+          {
+            "label": "Expenses",
+            "amounts": {
+              "FY2024": 279741,
+              "FY2025": 279844,
+              "FY2026": 303380,
+              "FY2027": 305180
+            }
+          },
+          {
+            "label": "Furnishings and equipment",
+            "amounts": {
+              "FY2024": 17349,
+              "FY2025": 31989,
+              "FY2026": 11000,
+              "FY2027": 12000
+            }
+          }
+        ]
+      },
+      {
+        "id": "fire",
+        "label": "Fire",
+        "group": "Public safety",
+        "officialCategories": "Public Safety: Fire Dept",
+        "description": "Fire suppression, emergency medical response, inspections and fire prevention. Construction of the North Wilmington substation is a separate Town Meeting article outside this budget.",
+        "amounts": {
+          "FY2024": 5597092,
+          "FY2025": 5943226,
+          "FY2026": 6247797,
+          "FY2027": 6568105
+        },
+        "components": [
+          {
+            "label": "Salaries, overtime and other pay",
+            "amounts": {
+              "FY2024": 5332976,
+              "FY2025": 5649201,
+              "FY2026": 5915793,
+              "FY2027": 6177718
+            }
+          },
+          {
+            "label": "Expenses",
+            "amounts": {
+              "FY2024": 264116,
+              "FY2025": 294025,
+              "FY2026": 312004,
+              "FY2027": 312004
+            }
+          },
+          {
+            "label": "Furnishings and equipment",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 0,
+              "FY2026": 20000,
+              "FY2027": 78383
+            }
+          }
+        ]
+      },
+      {
+        "id": "dispatch",
+        "label": "Dispatch & Animal Control",
+        "group": "Public safety",
+        "officialCategories": "Public Safety: Central Dispatch; Animal Control",
+        "description": "Answers 911 calls and sends police, fire and ambulance crews. Also covers animal control.",
+        "amounts": {
+          "FY2024": 944282,
+          "FY2025": 1043694,
+          "FY2026": 1177669,
+          "FY2027": 1286939
+        },
+        "components": [
+          {
+            "label": "Central Dispatch",
+            "amounts": {
+              "FY2024": 873448,
+              "FY2025": 971243,
+              "FY2026": 1094498,
+              "FY2027": 1201769
+            }
+          },
+          {
+            "label": "Animal Control",
+            "amounts": {
+              "FY2024": 70834,
+              "FY2025": 72451,
+              "FY2026": 83171,
+              "FY2027": 85170
+            }
+          }
+        ]
+      },
+      {
+        "id": "dpw",
+        "label": "Public Works",
+        "group": "Infrastructure",
+        "officialCategories": "Public Works",
+        "description": "Maintains roads, sidewalks, drainage, parks, trees and cemeteries, and handles snow, trash and recycling. The separate sewer enterprise budget is not included.",
+        "amounts": {
+          "FY2024": 7149313,
+          "FY2025": 7673752,
+          "FY2026": 8722144,
+          "FY2027": 9018823
+        },
+        "components": [
+          {
+            "label": "Salaries",
+            "amounts": {
+              "FY2024": 3516824,
+              "FY2025": 3828656,
+              "FY2026": 3914826,
+              "FY2027": 4054238
+            }
+          },
+          {
+            "label": "Contractual services",
+            "amounts": {
+              "FY2024": 2746378,
+              "FY2025": 2906254,
+              "FY2026": 3595180,
+              "FY2027": 3663085
+            }
+          },
+          {
+            "label": "Expenses",
+            "amounts": {
+              "FY2024": 862784,
+              "FY2025": 888728,
+              "FY2026": 1141798,
+              "FY2027": 1240000
+            }
+          },
+          {
+            "label": "Furnishings and equipment",
+            "amounts": {
+              "FY2024": 23327,
+              "FY2025": 50114,
+              "FY2026": 70340,
+              "FY2027": 61500
+            }
+          }
+        ]
+      },
+      {
+        "id": "buildings",
+        "label": "Public Buildings",
+        "group": "Infrastructure",
+        "officialCategories": "Public Buildings",
+        "description": "Cleans, heats, powers and repairs town buildings and school buildings, including the new Town Hall and Senior Center.",
+        "amounts": {
+          "FY2024": 5401395,
+          "FY2025": 5376337,
+          "FY2026": 6276055,
+          "FY2027": 6786845
+        },
+        "components": [
+          {
+            "label": "Salaries",
+            "amounts": {
+              "FY2024": 3337907,
+              "FY2025": 3244672,
+              "FY2026": 3623035,
+              "FY2027": 3920325
+            }
+          },
+          {
+            "label": "Heating fuel",
+            "amounts": {
+              "FY2024": 1005580,
+              "FY2025": 1060533,
+              "FY2026": 1167520,
+              "FY2027": 1167520
+            }
+          },
+          {
+            "label": "Electricity and utilities, town buildings",
+            "amounts": {
+              "FY2024": 239093,
+              "FY2025": 293660,
+              "FY2026": 478500,
+              "FY2027": 495000
+            }
+          },
+          {
+            "label": "School building expenses",
+            "amounts": {
+              "FY2024": 248826,
+              "FY2025": 234467,
+              "FY2026": 250000,
+              "FY2027": 300000
+            }
+          },
+          {
+            "label": "Town building expenses",
+            "amounts": {
+              "FY2024": 213420,
+              "FY2025": 185212,
+              "FY2026": 300000,
+              "FY2027": 300000
+            }
+          },
+          {
+            "label": "Repairs, training and other",
+            "amounts": {
+              "FY2024": 356569,
+              "FY2025": 357793,
+              "FY2026": 457000,
+              "FY2027": 604000
+            }
+          }
+        ]
+      },
+      {
+        "id": "general",
+        "label": "General Government",
+        "group": "Town services",
+        "officialCategories": "General Government",
+        "description": "The offices that run the town: management, finance, property assessment, records, elections, technology and legal services.",
+        "amounts": {
+          "FY2024": 3366255,
+          "FY2025": 3713492,
+          "FY2026": 4503719,
+          "FY2027": 4831401
+        },
+        "components": [
+          {
+            "label": "Information Technology",
+            "amounts": {
+              "FY2024": 1059228,
+              "FY2025": 1277768,
+              "FY2026": 1533049,
+              "FY2027": 1642420
+            }
+          },
+          {
+            "label": "Town Manager",
+            "amounts": {
+              "FY2024": 758297,
+              "FY2025": 781562,
+              "FY2026": 863223,
+              "FY2027": 979200
+            }
+          },
+          {
+            "label": "Town Accountant",
+            "amounts": {
+              "FY2024": 392007,
+              "FY2025": 324552,
+              "FY2026": 435898,
+              "FY2027": 484135
+            }
+          },
+          {
+            "label": "Assessors",
+            "amounts": {
+              "FY2024": 300166,
+              "FY2025": 410335,
+              "FY2026": 490478,
+              "FY2027": 477674
+            }
+          },
+          {
+            "label": "Treasurer/Collector",
+            "amounts": {
+              "FY2024": 362737,
+              "FY2025": 390907,
+              "FY2026": 459845,
+              "FY2027": 459104
+            }
+          },
+          {
+            "label": "Town Clerk",
+            "amounts": {
+              "FY2024": 208640,
+              "FY2025": 226644,
+              "FY2026": 305440,
+              "FY2027": 327990
+            }
+          },
+          {
+            "label": "Town Counsel",
+            "amounts": {
+              "FY2024": 189650,
+              "FY2025": 149880,
+              "FY2026": 257500,
+              "FY2027": 282500
+            }
+          },
+          {
+            "label": "Elections",
+            "amounts": {
+              "FY2024": 54938,
+              "FY2025": 98868,
+              "FY2026": 105831,
+              "FY2027": 104461
+            }
+          },
+          {
+            "label": "Registrars",
+            "amounts": {
+              "FY2024": 13117,
+              "FY2025": 22157,
+              "FY2026": 22157,
+              "FY2027": 25253
+            }
+          },
+          {
+            "label": "Select Board",
+            "amounts": {
+              "FY2024": 16895,
+              "FY2025": 17274,
+              "FY2026": 17901,
+              "FY2027": 24564
+            }
+          },
+          {
+            "label": "Finance Committee",
+            "amounts": {
+              "FY2024": 10580,
+              "FY2025": 13545,
+              "FY2026": 12397,
+              "FY2027": 24100
+            }
+          }
+        ]
+      },
+      {
+        "id": "human",
+        "label": "Human Services",
+        "group": "Town services",
+        "officialCategories": "Human Services",
+        "description": "The library, senior services, veterans’ benefits, recreation programs and the Historical Commission. In Wilmington’s budget the Board of Health sits under Community Development, not here.",
+        "amounts": {
+          "FY2024": 2073868,
+          "FY2025": 2279746,
+          "FY2026": 2470673,
+          "FY2027": 2624372
+        },
+        "components": [
+          {
+            "label": "Library",
+            "amounts": {
+              "FY2024": 1246613,
+              "FY2025": 1303121,
+              "FY2026": 1400931,
+              "FY2027": 1447198
+            }
+          },
+          {
+            "label": "Elderly Services",
+            "amounts": {
+              "FY2024": 349871,
+              "FY2025": 394135,
+              "FY2026": 435259,
+              "FY2027": 522569
+            }
+          },
+          {
+            "label": "Veterans’ Services",
+            "amounts": {
+              "FY2024": 316520,
+              "FY2025": 409536,
+              "FY2026": 444601,
+              "FY2027": 452619
+            }
+          },
+          {
+            "label": "Recreation",
+            "amounts": {
+              "FY2024": 131326,
+              "FY2025": 141627,
+              "FY2026": 155068,
+              "FY2027": 165719
+            }
+          },
+          {
+            "label": "Historical Commission",
+            "amounts": {
+              "FY2024": 29538,
+              "FY2025": 31328,
+              "FY2026": 34814,
+              "FY2027": 36267
+            }
+          }
+        ]
+      },
+      {
+        "id": "community",
+        "label": "Community Development",
+        "group": "Town services",
+        "officialCategories": "Community Development",
+        "description": "Planning and conservation, building permits and inspections, and the Board of Health.",
+        "amounts": {
+          "FY2024": 863189,
+          "FY2025": 914471,
+          "FY2026": 971033,
+          "FY2027": 1003852
+        },
+        "components": [
+          {
+            "label": "Planning & Conservation",
+            "amounts": {
+              "FY2024": 380754,
+              "FY2025": 405342,
+              "FY2026": 441797,
+              "FY2027": 460574
+            }
+          },
+          {
+            "label": "Board of Health",
+            "amounts": {
+              "FY2024": 247365,
+              "FY2025": 261031,
+              "FY2026": 269920,
+              "FY2027": 275579
+            }
+          },
+          {
+            "label": "Building Inspector",
+            "amounts": {
+              "FY2024": 235070,
+              "FY2025": 248098,
+              "FY2026": 259316,
+              "FY2027": 267699
+            }
+          }
+        ]
+      },
+      {
+        "id": "benefits",
+        "label": "Employee Benefits & Insurance",
+        "group": "Shared costs",
+        "officialCategories": "Unclassified (health and life insurance, liability insurance, Medicare, unused sick leave) and Statutory Charges (retirement contributions)",
+        "description": "Health insurance, pensions and Medicare for town employees and retirees, school staff included, plus the town’s own insurance. This is the largest cost after the schools.",
+        "amounts": {
+          "FY2024": 24186257,
+          "FY2025": 25993303,
+          "FY2026": 28548992,
+          "FY2027": 31088096
+        },
+        "components": [
+          {
+            "label": "Employee health and life insurance",
+            "amounts": {
+              "FY2024": 13260000,
+              "FY2025": 14586000,
+              "FY2026": 15752880,
+              "FY2027": 17643226
+            }
+          },
+          {
+            "label": "Retirement contributions",
+            "amounts": {
+              "FY2024": 8908246,
+              "FY2025": 9494725,
+              "FY2026": 10152108,
+              "FY2027": 10633467
+            }
+          },
+          {
+            "label": "Property and liability insurance",
+            "amounts": {
+              "FY2024": 1028374,
+              "FY2025": 901613,
+              "FY2026": 1474004,
+              "FY2027": 1621403
+            }
+          },
+          {
+            "label": "Medicare, employer share",
+            "amounts": {
+              "FY2024": 914040,
+              "FY2025": 965070,
+              "FY2026": 970000,
+              "FY2027": 990000
+            }
+          },
+          {
+            "label": "Unused sick leave at retirement",
+            "amounts": {
+              "FY2024": 75597,
+              "FY2025": 45895,
+              "FY2026": 200000,
+              "FY2027": 200000
+            }
+          }
+        ]
+      },
+      {
+        "id": "debt",
+        "label": "Debt Service",
+        "group": "Shared costs",
+        "officialCategories": "Maturing Debt & Interest",
+        "description": "Principal and interest on money borrowed for large projects such as Wilmington High School, the new Town Hall and the Senior Center.",
+        "amounts": {
+          "FY2024": 3365764,
+          "FY2025": 6014055,
+          "FY2026": 6178323,
+          "FY2027": 7312733
+        },
+        "components": [
+          {
+            "label": "Schools",
+            "amounts": {
+              "FY2024": 2452328,
+              "FY2025": 2366278,
+              "FY2026": 2310058,
+              "FY2027": 2258088
+            }
+          },
+          {
+            "label": "Town Hall and School Administration building",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 1858400,
+              "FY2026": 1944250,
+              "FY2027": 1896750
+            }
+          },
+          {
+            "label": "Fees and miscellaneous debt",
+            "amounts": {
+              "FY2024": 108396,
+              "FY2025": 2250,
+              "FY2026": 130000,
+              "FY2027": 1414500
+            }
+          },
+          {
+            "label": "Senior Center",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 842650,
+              "FY2026": 880100,
+              "FY2027": 858600
+            }
+          },
+          {
+            "label": "Water",
+            "amounts": {
+              "FY2024": 227580,
+              "FY2025": 387355,
+              "FY2026": 382080,
+              "FY2027": 373190
+            }
+          },
+          {
+            "label": "Recreation",
+            "amounts": {
+              "FY2024": 407650,
+              "FY2025": 392150,
+              "FY2026": 376650,
+              "FY2027": 361150
+            }
+          },
+          {
+            "label": "Sewer",
+            "amounts": {
+              "FY2024": 97060,
+              "FY2025": 95223,
+              "FY2026": 93310,
+              "FY2027": 91330
+            }
+          },
+          {
+            "label": "Public Safety",
+            "amounts": {
+              "FY2024": 72750,
+              "FY2025": 69750,
+              "FY2026": 61875,
+              "FY2027": 59125
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State & Regional Assessments",
+        "group": "Shared costs",
+        "officialCategories": "Statutory Charges, excluding retirement contributions",
+        "description": "Charges the town must pay by law, including the MBTA, charter and school choice tuition and mosquito control. It also includes the overlay, a reserve that covers tax abatements and exemptions.",
+        "amounts": {
+          "FY2024": 1146838,
+          "FY2025": 1209049,
+          "FY2026": 2174155,
+          "FY2027": 2402591
+        },
+        "components": [
+          {
+            "label": "Overlay for abatements and exemptions",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 0,
+              "FY2026": 900000,
+              "FY2027": 900000
+            }
+          },
+          {
+            "label": "MBTA assessment",
+            "amounts": {
+              "FY2024": 558121,
+              "FY2025": 570800,
+              "FY2026": 599340,
+              "FY2027": 620000
+            }
+          },
+          {
+            "label": "School choice tuition",
+            "amounts": {
+              "FY2024": 158797,
+              "FY2025": 253570,
+              "FY2026": 135162,
+              "FY2027": 295600
+            }
+          },
+          {
+            "label": "North Shore Agricultural & Technical School",
+            "amounts": {
+              "FY2024": 178304,
+              "FY2025": 137005,
+              "FY2026": 235799,
+              "FY2027": 235799
+            }
+          },
+          {
+            "label": "Charter school tuition",
+            "amounts": {
+              "FY2024": 135438,
+              "FY2025": 137870,
+              "FY2026": 127320,
+              "FY2027": 170500
+            }
+          },
+          {
+            "label": "Mosquito control",
+            "amounts": {
+              "FY2024": 73177,
+              "FY2025": 76657,
+              "FY2026": 78573,
+              "FY2027": 84620
+            }
+          },
+          {
+            "label": "Offset items",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 0,
+              "FY2026": 54609,
+              "FY2027": 54258
+            }
+          },
+          {
+            "label": "RMV non-renewal surcharge",
+            "amounts": {
+              "FY2024": 20520,
+              "FY2025": 10180,
+              "FY2026": 19811,
+              "FY2027": 16925
+            }
+          },
+          {
+            "label": "Metropolitan Area Planning Council",
+            "amounts": {
+              "FY2024": 13336,
+              "FY2025": 13612,
+              "FY2026": 13952,
+              "FY2027": 15039
+            }
+          },
+          {
+            "label": "Air pollution control district",
+            "amounts": {
+              "FY2024": 9145,
+              "FY2025": 9355,
+              "FY2026": 9589,
+              "FY2027": 9850
+            }
+          }
+        ]
+      },
+      {
+        "id": "townwide",
+        "label": "Reserve Fund & Townwide Costs",
+        "group": "Shared costs",
+        "officialCategories": "Unclassified, excluding insurance, Medicare and sick leave",
+        "description": "Costs that belong to no single department: the emergency reserve, ambulance billing, contract settlements still to be paid, public access TV and the annual audit.",
+        "amounts": {
+          "FY2024": 1408795,
+          "FY2025": 1255399,
+          "FY2026": 3610000,
+          "FY2027": 4022000
+        },
+        "components": [
+          {
+            "label": "Reserve Fund",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 0,
+              "FY2026": 1300000,
+              "FY2027": 1300000
+            }
+          },
+          {
+            "label": "Ambulance billing",
+            "amounts": {
+              "FY2024": 606211,
+              "FY2025": 940299,
+              "FY2026": 1200000,
+              "FY2027": 1000000
+            }
+          },
+          {
+            "label": "Salary adjustments and additional costs",
+            "amounts": {
+              "FY2024": 38371,
+              "FY2025": 117048,
+              "FY2026": 375000,
+              "FY2027": 900000
+            }
+          },
+          {
+            "label": "PEG cable access",
+            "amounts": {
+              "FY2024": 527428,
+              "FY2025": 4054,
+              "FY2026": 500000,
+              "FY2027": 505000
+            }
+          },
+          {
+            "label": "Professional and technical services",
+            "amounts": {
+              "FY2024": 194045,
+              "FY2025": 146208,
+              "FY2026": 175000,
+              "FY2027": 250000
+            }
+          },
+          {
+            "label": "Annual audit",
+            "amounts": {
+              "FY2024": 39500,
+              "FY2025": 40500,
+              "FY2026": 40500,
+              "FY2027": 45000
+            }
+          },
+          {
+            "label": "Town report and calendar",
+            "amounts": {
+              "FY2024": 3240,
+              "FY2025": 7290,
+              "FY2026": 7500,
+              "FY2027": 10000
+            }
+          },
+          {
+            "label": "Out-of-state travel",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 0,
+              "FY2026": 7000,
+              "FY2027": 7000
+            }
+          },
+          {
+            "label": "Local travel, training and conferences",
+            "amounts": {
+              "FY2024": 0,
+              "FY2025": 0,
+              "FY2026": 5000,
+              "FY2027": 5000
+            }
+          }
+        ]
+      },
+      {
+        "id": "capital",
+        "label": "Capital Projects & Warrant Articles",
+        "group": "Capital and savings",
+        "officialCategories": "Capital Outlay; Warrant Articles",
+        "description": "One-time purchases and projects, plus deposits into long-term savings for future building needs, pensions and retiree health care.",
+        "amounts": {
+          "FY2024": 6909798,
+          "FY2025": 5434857,
+          "FY2026": 14792455,
+          "FY2027": 10680949
+        },
+        "components": [
+          {
+            "label": "Capital outlay: vehicles, equipment, building and road projects",
+            "amounts": {
+              "FY2024": 3608298,
+              "FY2025": 1873256,
+              "FY2026": 11227955,
+              "FY2027": 4116449
+            }
+          },
+          {
+            "label": "Capital stabilization fund",
+            "amounts": {
+              "FY2024": 1242000,
+              "FY2025": 1000000,
+              "FY2026": 1000000,
+              "FY2027": 4000000
+            }
+          },
+          {
+            "label": "Retirement prefunding",
+            "amounts": {
+              "FY2024": 1000000,
+              "FY2025": 1500000,
+              "FY2026": 1500000,
+              "FY2027": 1500000
+            }
+          },
+          {
+            "label": "Retiree health trust (OPEB)",
+            "amounts": {
+              "FY2024": 1000000,
+              "FY2025": 1000000,
+              "FY2026": 1000000,
+              "FY2027": 1000000
+            }
+          },
+          {
+            "label": "Fourth of July celebration",
+            "amounts": {
+              "FY2024": 50000,
+              "FY2025": 50000,
+              "FY2026": 50000,
+              "FY2027": 50000
+            }
+          },
+          {
+            "label": "Memorial Day and Veterans Day",
+            "amounts": {
+              "FY2024": 8000,
+              "FY2025": 10101,
+              "FY2026": 13000,
+              "FY2027": 13000
+            }
+          },
+          {
+            "label": "Lease of veterans’ quarters",
+            "amounts": {
+              "FY2024": 1500,
+              "FY2025": 1500,
+              "FY2026": 1500,
+              "FY2027": 1500
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
