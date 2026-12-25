@@ -14,7 +14,9 @@ npm run build     # static site in dist/
 npm run preview   # serve the built site locally
 ```
 
-Upload `dist/` to any static host (GitHub Pages, Cloudflare Pages, Netlify). Paths are relative and routing uses the URL hash, so no server rules are needed. Opening `dist/index.html` by double-clicking will not work, because browsers block module scripts on `file://`.
+Every push to `main` is tested, built and published to GitHub Pages by `.github/workflows/deploy.yml` (the repository's Pages source must be set to "GitHub Actions").
+
+To host it elsewhere, upload `dist/` to any static host (Cloudflare Pages, Netlify). Paths are relative and routing uses the URL hash, so no server rules are needed. Opening `dist/index.html` by double-clicking will not work, because browsers block module scripts on `file://`.
 
 ## Layout
 
