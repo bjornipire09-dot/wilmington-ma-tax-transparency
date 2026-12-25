@@ -36,7 +36,7 @@ export default function App() {
   useEffect(() => {
     document.title = `${title} | Wilmington Tax Receipt`
     if (section) {
-      document.getElementById(section)?.scrollIntoView()
+      document.getElementById(section)?.scrollIntoView({ behavior: 'instant' })
     } else if (!first.current) {
       window.scrollTo({ top: 0, behavior: 'instant' })
       main.current?.focus({ preventScroll: true })

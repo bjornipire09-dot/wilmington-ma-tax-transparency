@@ -59,7 +59,7 @@ const WORDS: Record<string, string> = {
   street: 'st', road: 'rd', avenue: 'ave', av: 'ave', drive: 'dr', lane: 'ln', circle: 'cir', court: 'ct', place: 'pl',
   terrace: 'ter', terr: 'ter', extension: 'ext', way: 'way', apt: 'unit', apartment: 'unit', no: 'unit', north: 'north', saint: 'st',
 }
-const IGNORED = new Set(['wilmington', 'ma', 'mass', 'massachusetts', '01887', 'usa'])
+const IGNORED = new Set(['wilmington', 'ma', 'mass', 'massachusetts', '01887', 'usa', 'us', 'united', 'states'])
 
 export function normalize(text: string): string[] {
   return text.toLowerCase()
@@ -116,6 +116,16 @@ export function searchHomes(homes: Home[], query: string, limit = 8): { matches:
     return d <= (typed.length > 6 ? 2 : 1) ? d : -1
   })
   return { matches: corrected, corrected: corrected.length > 0 }
+}
+
+/** The one property an entry clearly means, or null when the person still has to choose. */
+export function certainMatch(matches: Home[], query: string): Home | null {
+  if (matches.length === 1) return matches[0]
+  const words = normalize(query)
+  const exact = matches.filter((h) => normalize(h.label).join(' ') === words.join(' '))
+  if (exact.length === 1) return exact[0]
+  const sameNumber = matches.filter((h) => h.number.toLowerCase() === words[0])
+  return sameNumber.length === 1 ? sameNumber[0] : null
 }
 
 export function median(values: number[]): number {
