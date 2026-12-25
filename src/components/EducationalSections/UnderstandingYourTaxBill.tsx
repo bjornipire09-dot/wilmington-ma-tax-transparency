@@ -53,8 +53,8 @@ export function UnderstandingYourTaxBill() {
       <dl className="mt-8 grid gap-x-14 gap-y-9 md:grid-cols-2">
         {TOPICS.map((t) => (
           <div key={t.q}>
-            <dt className="text-lg font-semibold tracking-tight">{t.q}</dt>
-            <dd className="mt-1.5 leading-relaxed text-muted">{t.a}</dd>
+            <dt className="text-subheading font-semibold">{t.q}</dt>
+            <dd className="mt-1.5 leading-relaxed text-muted normal-nums">{t.a}</dd>
           </div>
         ))}
       </dl>
@@ -79,7 +79,7 @@ export function FormulaWalkthrough() {
       <SectionHeading id="formula" title="The classification formula, step by step">
         <p>This is the calculation behind the <TextLink href={href('simulator')}>simulator</TextLink>, using Wilmington’s {FY} figures.</p>
       </SectionHeading>
-      <ol className="mt-6 max-w-[46rem] space-y-5">
+      <ol className="mt-6 max-w-text space-y-5">
         {steps.map(([title, body], i) => (
           <li key={title} className="grid grid-cols-[2rem_1fr]">
             <span aria-hidden className="font-semibold text-muted">{i + 1}.</span>
@@ -87,7 +87,7 @@ export function FormulaWalkthrough() {
           </li>
         ))}
       </ol>
-      <p className="mt-6 max-w-[46rem] leading-relaxed">
+      <p className="mt-6 max-w-text leading-relaxed">
         The state sets a limit on the shift. The usual cap is 1.50. A town can go up to 1.75 when the 1.50 cap would raise the residential class’s share of the levy above earlier levels, as long as the factor stays at or above 0.50 and the residential share does not fall below its historic low. The state allowed Wilmington 1.75 for {FY}, and the town used all of it. (<SourceLink id="mgl58">State law</SourceLink>, <SourceLink id="dlsShift">state shift report</SourceLink>)
       </p>
     </section>

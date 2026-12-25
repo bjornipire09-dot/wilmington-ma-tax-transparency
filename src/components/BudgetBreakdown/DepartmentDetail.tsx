@@ -11,9 +11,10 @@ export function DepartmentDetail({ category: c }: { category: BudgetCategory }) 
   const parts = c.components.map((x) => ({ label: x.label, now: x.amounts[FY], before: x.amounts[PRIOR_FY] })).sort((a, b) => b.now - a.now)
   return (
     <section aria-live="polite" aria-label={`${c.label} details`} className="rounded-xl border border-line p-5 sm:p-7">
-      <h2 className="text-xl sm:text-2xl">{c.label}</h2>
-      <p className="mt-4 text-4xl font-semibold tracking-tight">{dollars(now)}</p>
-      <p className="mt-1 text-muted">
+      <div key={c.id} className="swap">
+      <h2 className="text-heading">{c.label}</h2>
+      <p className="mt-3 text-[2.5rem] leading-none font-semibold tracking-[-0.03em]">{dollars(now)}</p>
+      <p className="mt-3 text-muted">
         {percent(now / total)} of the {FY} budget. {signedDollars(now - before)} ({signedPercent((now - before) / before)}) from {PRIOR_FY}.
       </p>
       <p className="mt-5 leading-relaxed">{c.description}</p>
@@ -53,6 +54,7 @@ export function DepartmentDetail({ category: c }: { category: BudgetCategory }) 
         </tbody>
       </table>
       <p className="mt-5 text-sm leading-relaxed text-muted">In the official budget book: {c.officialCategories}.</p>
+      </div>
     </section>
   )
 }

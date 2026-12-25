@@ -28,8 +28,8 @@ export default function Comparison() {
       </div>
 
       <section className="mt-10" aria-label={`Wilmington and ${town.name}`}>
-        <h2 className="mb-3 text-2xl">Wilmington and {town.name}</h2>
-        <HeadToHead town={town} />
+        <h2 className="mb-3 text-heading">Wilmington and {town.name}</h2>
+        <div key={town.id} className="swap"><HeadToHead town={town} /></div>
       </section>
 
       <section className="mt-16 border-t border-line pt-12" aria-labelledby="six-towns">
@@ -48,7 +48,7 @@ export default function Comparison() {
 
       <section className="mt-16 border-t border-line pt-12 leading-relaxed" aria-labelledby="compare-notes">
         <SectionHeading id="compare-notes" title="Reading these comparisons fairly" />
-        <ul className="mt-4 max-w-[46rem] list-disc space-y-2 pl-5 text-muted">
+        <ul className="mt-4 max-w-text list-disc space-y-2 pl-5 text-muted">
           <li>All six communities are shown in the same fiscal year, from the same state reports: <SourceLink id="dlsRates">rates</SourceLink>, <SourceLink id="dlsBills">average bills</SourceLink>, <SourceLink id="dlsShift">CIP shifts</SourceLink>.</li>
           <li>Averages cover single-family homes only, not condominiums or multi-family homes. A few expensive homes can pull an average up.</li>
           <li>Towns offer different services and have different amounts of business property to share the cost, so a bill alone does not show value for money.</li>

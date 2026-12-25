@@ -40,7 +40,7 @@ export default function About() {
 
         <section className="border-t border-line pt-12" aria-labelledby="methodology">
           <SectionHeading id="methodology" title="Methodology and known gaps" />
-          <ul className="mt-4 max-w-[46rem] list-disc space-y-3 pl-5 leading-relaxed text-muted">
+          <ul className="mt-4 max-w-text list-disc space-y-3 pl-5 leading-relaxed text-muted">
             <li><strong className="font-semibold text-ink">Which budget.</strong> The site uses the Town Manager’s recommended {dollars(budget.total.value)}. Town Meeting reportedly approved {dollars(budget.townMeetingTotal.value)}, but we found no official department detail for it. The shares on your receipt should be very close either way.</li>
             <li><strong className="font-semibold text-ink">Shawsheen Tech.</strong> The amount is the town’s allowance. The final assessment had not been set when the budget was written. News coverage of Town Meeting put it at about $7 million, below the {dollars(shawsheen)} shown here. (<SourceLink id="crierTM">Town Crier report</SourceLink>)</li>
             <li><strong className="font-semibold text-ink">Levy.</strong> The budget estimated a levy of {dollars(budget.revenue[0].amount)}. The site uses the final figure in state records, {dollars(tax.totalLevy.value)}.</li>
@@ -53,7 +53,7 @@ export default function About() {
         <section className="border-t border-line pt-12" aria-labelledby="figures">
           <SectionHeading id="figures" title={`Key ${FY} figures`} />
           <div className="mt-5 relative overflow-x-auto">
-            <table className="w-full min-w-[44rem] text-[0.9375rem]">
+            <table className="w-full min-w-[44rem] text-ui">
               <thead><tr className="text-left text-sm text-muted">{['Figure', 'Value', 'Type', 'Source'].map((h) => <th key={h} scope="col" className={`pr-6 pb-2 font-normal ${h === 'Value' ? 'text-right' : ''}`}>{h}</th>)}</tr></thead>
               <tbody>
                 {FIGURES.map(([label, f, format]) => (

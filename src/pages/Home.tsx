@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { classifyByShift } from '../calculations/taxClassification'
 import { propertyTaxCents } from '../calculations/propertyTax'
 import { BudgetBars, ranked } from '../components/BudgetBreakdown/BudgetBars'
@@ -9,6 +9,7 @@ import { ValueField } from '../components/TaxReceipt/ValueField'
 import { ButtonLink, Container, SectionHeading, Segmented, SourceLink, TextLink } from '../components/ui'
 import { FY, levyBase, officialClassification as official, PRIOR_FY, townData, wilmington } from '../data'
 import { cents, dollars, signedDollars } from '../lib/format'
+import { useGlide } from '../lib/motion'
 import { useProperty } from '../lib/property'
 import { buildReceipt } from '../lib/receipt'
 import { href } from '../lib/router'
@@ -25,27 +26,28 @@ export default function Home() {
       <div className="border-b border-line bg-canvas">
         <Container className="grid gap-10 pt-10 lg:grid-cols-[1fr_30rem] lg:gap-14 lg:pt-0">
           <div className="max-w-[35rem] lg:py-20">
-            <h1 className="text-4xl leading-[1.08] sm:text-[3.25rem]">See where your Wilmington property tax goes</h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
+            <h1 className="text-display">See where your Wilmington property tax goes</h1>
+            <p className="mt-5 text-lead text-muted">
               Enter your property’s assessed value to get an itemized receipt based on Wilmington, Massachusetts’ {FY} town budget.
             </p>
+            <p className="mt-3 text-ui font-medium">This is an independent project, not a Town of Wilmington website.</p>
             <form className="mt-8 max-w-[26rem] space-y-4" onSubmit={(e) => { e.preventDefault(); if (!p.error(p.type)) window.location.hash = href('receipt') }}>
               <Segmented label="Property type" value={p.type} onChange={(t) => p.choosePreset(t === 'residential' ? 'average-home' : 'small-business')} options={[{ value: 'residential', label: 'Home' }, { value: 'commercial', label: 'Business' }]} />
               <ValueField type={p.type} label="Assessed value" />
-              <button type="submit" className="flex min-h-13 w-full items-center justify-center rounded-lg bg-ink px-5 text-lg font-semibold text-white transition-colors hover:bg-[#2b3a4b]">Generate my tax receipt</button>
+              <button type="submit" className="flex min-h-13 w-full items-center justify-center rounded-lg bg-ink px-5 text-lg font-semibold text-white transition duration-150 hover:bg-[#2b3a4b] active:scale-[0.99]">Generate my tax receipt</button>
             </form>
             <p className="mt-4 text-sm text-muted">{p.type === 'residential' ? `Starts with the average single-family home, ${dollars(tax.averageSingleFamilyValue.value)}.` : `Starts with a $1 million example property.`}</p>
           </div>
-          <div className="relative -mx-5 lg:mx-0"><Receipt data={data} feed /></div>
+          <div className="relative -mx-5 lg:mx-0"><Receipt key={p.type} data={data} feed /></div>
         </Container>
       </div>
 
       <Container className="space-y-20 pt-14 sm:space-y-24 sm:pt-20">
         <section aria-label="Key figures" className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <h2 className="text-lg font-medium text-muted">{FY} town budget</h2>
-            <p className="mt-1 text-[2.6rem] leading-none font-semibold tracking-tight sm:text-6xl">{dollars(budget.total.value)}</p>
-            <p className="mt-4 max-w-[30rem] leading-relaxed text-muted">The Town Manager’s recommended budget for July 2026 through June 2027, up {dollars(budget.total.value - budget.priorTotal.value)} from {PRIOR_FY}. <SourceLink id="budget">Read the budget book</SourceLink></p>
+            <h2 className="text-ui font-medium tracking-normal text-muted">{FY} town budget</h2>
+            <p className="mt-2 text-figure font-semibold">{dollars(budget.total.value)}</p>
+            <p className="mt-5 max-w-[30rem] leading-relaxed text-muted">The Town Manager’s recommended budget for July 2026 through June 2027, up {dollars(budget.total.value - budget.priorTotal.value)} from {PRIOR_FY}. <SourceLink id="budget">Read the budget book</SourceLink></p>
           </div>
           <dl className="grid grid-cols-2 gap-x-8 gap-y-7">
             <Stat label="Raised from property tax" value={dollars(tax.totalLevy.value)} />
@@ -86,15 +88,15 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
   return (
     <div>
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">{value}</dd>
-      {note && <dd className="text-sm text-muted">{note}</dd>}
+      <dd className="mt-1 text-stat font-semibold">{value}</dd>
+      {note && <dd className="mt-0.5 text-sm text-muted normal-nums">{note}</dd>}
     </div>
   )
 }
 
 function SimulatorPreview() {
   const { values } = useProperty()
-  const [shift, setShift] = useState(1.5)
+  const { value: shift, target, set, glideTo } = useGlide(1.5, 0.01)
   const scenario = useMemo(() => classifyByShift(levyBase, shift), [shift])
   const change = (value: number, now: number, then: number) => signedDollars(Math.round((propertyTaxCents(value, then) - propertyTaxCents(value, now)) / 100))
   return (
@@ -103,7 +105,7 @@ function SimulatorPreview() {
         <p>Wilmington shifts as much of the levy to business property as the state allows. Try a different split.</p>
       </SectionHeading>
       <div className="mt-8 grid gap-10 rounded-xl bg-canvas p-5 sm:p-8 lg:grid-cols-2 lg:gap-14">
-        <ShiftSlider shift={shift} onChange={setShift} scenario={scenario} />
+        <ShiftSlider shift={shift} target={target} onChange={set} onJump={glideTo} scenario={scenario} />
         <div className="space-y-7">
           <dl className="grid grid-cols-2 gap-6">
             <Stat label={`Home at ${dollars(values.residential)}`} value={change(values.residential, official.residentialRateCents, scenario.residentialRateCents)} note={shift === OFFICIAL_SHIFT ? 'current policy' : 'a year'} />

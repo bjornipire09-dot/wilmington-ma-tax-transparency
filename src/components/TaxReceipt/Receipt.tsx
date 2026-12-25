@@ -2,10 +2,10 @@ import { FY } from '../../data'
 import { cents, dollars, percent } from '../../lib/format'
 import { CLASS_LABEL, RECEIPT_NOTE, type ReceiptData } from '../../lib/receipt'
 
-export function Receipt({ data, feed = false }: { data: ReceiptData; feed?: boolean }) {
+export function Receipt({ data, feed = false, print = false }: { data: ReceiptData; feed?: boolean; print?: boolean }) {
   return (
     <div className={feed ? 'overflow-hidden px-3 pb-10 sm:px-6' : ''}>
-      <div className={`receipt-shadow ${feed ? 'receipt-feed' : ''}`}>
+      <div className={`receipt-shadow ${feed ? 'receipt-feed' : print ? 'receipt-print' : ''}`}>
         <article aria-label="Property tax receipt" className="receipt-paper mx-auto w-full max-w-[27rem] px-5 pt-7 font-receipt text-[0.8125rem] leading-snug sm:px-7">
           <header className="text-center">
             <h2 className="text-lg font-semibold tracking-normal">PROPERTY TAX RECEIPT</h2>
@@ -36,7 +36,7 @@ export function Receipt({ data, feed = false }: { data: ReceiptData; feed?: bool
             <span>ESTIMATED ANNUAL TAX</span>
             <span className="text-xl">{cents(data.totalCents)}</span>
           </div>
-          <p className="receipt-rule mt-4 pt-4 font-sans text-xs leading-relaxed text-muted">{RECEIPT_NOTE}</p>
+          <p className="receipt-rule mt-4 pt-4 font-sans text-xs leading-relaxed text-muted">{RECEIPT_NOTE} Independent project, not produced by the Town.</p>
         </article>
       </div>
     </div>

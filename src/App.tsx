@@ -46,7 +46,7 @@ export default function App() {
       <Header route={route} />
       <main ref={main} tabIndex={-1} className="min-h-[70vh] outline-none">
         <Suspense fallback={<Container className="py-24 text-muted">Loading charts…</Container>}>
-          <Page />
+          <div key={route} className="page-enter"><Page /></div>
         </Suspense>
       </main>
       <Footer />

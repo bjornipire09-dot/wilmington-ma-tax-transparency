@@ -1,9 +1,10 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { wilmington } from '../data'
+import { useMarker } from '../lib/motion'
 import type { FigureStatus } from '../types/finance'
 
 const buttonBase =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-[0.9375rem] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-ui font-semibold transition duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-45'
 const variants = {
   primary: `${buttonBase} bg-ink text-white hover:bg-[#2b3a4b]`,
   secondary: `${buttonBase} border border-[#c5ccd4] bg-paper text-ink hover:border-ink`,
@@ -23,17 +24,17 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <header className="no-print max-w-[46rem] pt-10 pb-8 sm:pt-14">
-      <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.15]">{title}</h1>
-      <div className="mt-3 text-[1.0625rem] leading-relaxed text-muted">{children}</div>
+    <header className="no-print max-w-text pt-10 pb-8 sm:pt-14">
+      <h1 className="text-title">{title}</h1>
+      <div className="mt-4 text-lead text-muted">{children}</div>
     </header>
   )
 }
 
 export function SectionHeading({ title, children, id }: { title: string; children?: ReactNode; id?: string }) {
   return (
-    <div className="max-w-[44rem]">
-      <h2 id={id} className="scroll-mt-24 text-2xl sm:text-[1.75rem] sm:leading-tight">{title}</h2>
+    <div className="max-w-text">
+      <h2 id={id} className="scroll-mt-24 text-heading">{title}</h2>
       {children && <div className="mt-2 leading-relaxed text-muted">{children}</div>}
     </div>
   )
@@ -42,7 +43,7 @@ export function SectionHeading({ title, children, id }: { title: string; childre
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   const external = href.startsWith('http')
   return (
-    <a href={href} className="font-medium text-accent underline decoration-accent/35 underline-offset-[3px] hover:decoration-accent" {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+    <a href={href} className="font-medium text-accent underline decoration-accent/35 underline-offset-[3px] transition-colors hover:decoration-accent" {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
       {children}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
@@ -74,15 +75,17 @@ export interface Option<T extends string> {
 
 /** A small set of mutually exclusive choices. */
 export function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: Option<T>[]; value: T; onChange: (v: T) => void }) {
+  const { ref, box } = useMarker<HTMLDivElement>('[aria-pressed=true]', value)
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-canvas p-1">
+    <div ref={ref} role="group" aria-label={label} className="relative inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-canvas p-1 ring-1 ring-line ring-inset">
+      {box && <span aria-hidden className="marker absolute rounded-md bg-paper shadow-sm ring-1 ring-ink/8" style={box} />}
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}
-          className={`min-h-9 rounded-md px-3 text-sm font-medium transition-colors ${o.value === value ? 'bg-paper text-ink shadow-sm' : 'text-muted hover:text-ink'}`}
+          className={`relative min-h-9 rounded-md px-3 text-sm font-medium transition-colors ${o.value === value ? 'text-ink' : 'text-muted hover:text-ink'}`}
         >
           {o.label}
         </button>

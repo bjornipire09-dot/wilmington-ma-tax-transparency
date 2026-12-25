@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
+import { useMarker } from '../../lib/motion'
 import { href, type Route } from '../../lib/router'
 import { Container } from '../ui'
 
@@ -14,6 +15,7 @@ const LINKS: { route: Route; label: string }[] = [
 
 export function Header({ route }: { route: Route }) {
   const [open, setOpen] = useState(false)
+  const { ref, box } = useMarker<HTMLUListElement>('[aria-current]', route)
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line bg-paper">
@@ -23,18 +25,19 @@ export function Header({ route }: { route: Route }) {
           Wilmington Tax Receipt
         </a>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex gap-1">
+          <ul ref={ref} className="relative flex gap-1">
             {LINKS.map((l) => (
               <li key={l.label}>
                 <a
                   href={href(l.route)}
                   aria-current={route === l.route ? 'page' : undefined}
-                  className="relative flex h-16 items-center px-3 text-[0.9375rem] text-muted transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink aria-[current]:after:absolute aria-[current]:after:inset-x-3 aria-[current]:after:bottom-0 aria-[current]:after:h-0.5 aria-[current]:after:bg-ink"
+                  className="flex h-16 items-center px-3 text-ui font-medium text-muted transition-colors hover:text-ink aria-[current]:text-ink"
                 >
                   {l.label}
                 </a>
               </li>
             ))}
+            {box && <li aria-hidden className="marker absolute bottom-0 h-0.5 bg-ink" style={{ left: box.left + 12, width: box.width - 24 }} />}
           </ul>
         </nav>
         <button type="button" className="-mr-2 grid size-11 place-items-center lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
@@ -42,7 +45,7 @@ export function Header({ route }: { route: Route }) {
         </button>
       </Container>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="absolute inset-x-0 border-b border-line bg-paper pb-3 shadow-lg lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="menu-enter absolute inset-x-0 border-b border-line bg-paper pb-3 shadow-lg lg:hidden">
           <ul>
             {LINKS.map((l) => (
               <li key={l.label}>

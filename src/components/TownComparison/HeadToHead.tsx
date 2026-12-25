@@ -17,20 +17,20 @@ export function HeadToHead({ town }: { town: Town }) {
   ]
   return (
     <div>
-      <p className="max-w-[46rem] text-[1.0625rem] leading-relaxed" aria-live="polite">{compareSentence(town)}</p>
+      <p className="max-w-text text-lead" aria-live="polite">{compareSentence(town)}</p>
       <div className="relative mt-5 overflow-x-auto">
         <table className="w-full text-sm sm:text-base">
           <thead>
             <tr className="text-sm">
               <th scope="col" className="pb-2 text-left font-normal text-muted">{FY}</th>
-              <th scope="col" className="pb-2 pl-3 text-right align-bottom font-semibold sm:pl-4"><Swatch className="bg-ink" />Wilmington</th>
-              <th scope="col" className="pb-2 pl-3 text-right align-bottom font-semibold sm:pl-4"><Swatch className="bg-accent" />{town.name}</th>
+              <th scope="col" className="pb-2 pl-3 text-right align-bottom font-semibold sm:pl-4"><Swatch className="bg-ink">Wilmington</Swatch></th>
+              <th scope="col" className="pb-2 pl-3 text-right align-bottom font-semibold sm:pl-4"><Swatch className="bg-accent">{town.name}</Swatch></th>
             </tr>
           </thead>
           <tbody>
             {rows.map(([label, x, y]) => (
               <tr key={label} className="border-t border-line">
-                <th scope="row" className="py-3 text-left font-normal sm:text-[0.9375rem]">{label}</th>
+                <th scope="row" className="py-3 text-left font-normal sm:text-ui">{label}</th>
                 <td className="py-3 pl-3 text-right align-bottom font-semibold sm:pl-4">{x}</td>
                 <td className="py-3 pl-3 text-right align-bottom font-semibold sm:pl-4">{y}</td>
               </tr>
@@ -43,4 +43,10 @@ export function HeadToHead({ town }: { town: Town }) {
   )
 }
 
-const Swatch = ({ className }: { className: string }) => <span aria-hidden className={`mr-1.5 inline-block size-2.5 rounded-sm ${className}`} />
+/** The marker stays on the same line as the town's name, however narrow the column. */
+const Swatch = ({ className, children }: { className: string; children: string }) => (
+  <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+    <span aria-hidden className={`size-2.5 shrink-0 rounded-sm ${className}`} />
+    {children}
+  </span>
+)

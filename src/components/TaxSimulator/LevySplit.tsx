@@ -16,7 +16,7 @@ function Row({ label, c }: { label: string; c: Classification }) {
     <div>
       <p className="text-sm font-semibold">{label}</p>
       <div className="mt-1.5 flex h-7 gap-0.5" aria-hidden>
-        <div className="rounded-l-sm bg-residential transition-[width] duration-150" style={{ width: percent(c.residentialLevyShare, 3) }} />
+        <div className="rounded-l-sm bg-residential" style={{ width: percent(c.residentialLevyShare, 3) }} />
         <div className="grow rounded-r-sm bg-commercial" />
       </div>
       <div className="mt-1.5 flex justify-between gap-4 text-sm">

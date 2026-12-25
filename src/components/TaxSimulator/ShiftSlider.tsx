@@ -15,7 +15,7 @@ const STOPS = [
   { value: OFFICIAL_SHIFT, label: `Wilmington ${FY}` },
 ]
 
-export function ShiftSlider({ shift, onChange, scenario }: { shift: number; onChange: (s: number) => void; scenario: Classification }) {
+export function ShiftSlider({ shift, target, onChange, onJump, scenario }: { shift: number; target: number; onChange: (s: number) => void; onJump: (s: number) => void; scenario: Classification }) {
   const id = useId()
   const fill = ((shift - MIN_SHIFT) / (MAX_SHIFT - MIN_SHIFT)) * 100
   return (
@@ -26,7 +26,7 @@ export function ShiftSlider({ shift, onChange, scenario }: { shift: number; onCh
           <span className="block text-sm font-normal text-muted">How hard the levy leans on business property</span>
         </label>
         <p className="flex items-baseline gap-5">
-          <span><span className="text-3xl font-semibold tracking-tight tabular-nums">{shift.toFixed(2)}</span></span>
+          <span><span className="text-[2.25rem] leading-none font-semibold tracking-[-0.03em] tabular-nums">{shift.toFixed(2)}</span></span>
           <span className="text-sm text-muted">Residential factor <span className="font-semibold text-ink tabular-nums">{scenario.residentialFactor.toFixed(6)}</span></span>
         </p>
       </div>
@@ -48,7 +48,7 @@ export function ShiftSlider({ shift, onChange, scenario }: { shift: number; onCh
       </div>
       <div role="group" aria-label="Jump to a scenario" className="mt-4 flex flex-wrap gap-2">
         {STOPS.map((s) => (
-          <button key={s.label} type="button" aria-pressed={shift === s.value} onClick={() => onChange(s.value)} className="min-h-10 rounded-full border border-[#c5ccd4] px-3.5 text-sm transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
+          <button key={s.label} type="button" aria-pressed={target === s.value} onClick={() => onJump(s.value)} className="min-h-10 rounded-full border border-[#c5ccd4] px-3.5 text-sm transition duration-150 active:scale-[0.97] hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
             {s.label} <span className="opacity-70">{s.value.toFixed(2)}</span>
           </button>
         ))}

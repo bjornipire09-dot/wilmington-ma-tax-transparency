@@ -34,14 +34,14 @@ export default function ReceiptPage() {
           <ReceiptActions data={data} disabled={invalid} />
         </div>
         <div className={`-mx-2 rounded-2xl bg-canvas px-2 py-8 transition-opacity sm:mx-0 sm:px-6 lg:-mr-6 print:bg-transparent print:p-0 ${invalid ? 'opacity-40' : ''}`}>
-          <Receipt data={data} />
+          <Receipt key={p.type} data={data} print />
           {invalid && <p className="mt-2 text-center text-sm font-medium">Showing the last valid value.</p>}
         </div>
       </div>
 
       <div className="no-print mt-16 grid gap-x-14 gap-y-8 border-t border-line pt-10 leading-relaxed md:grid-cols-2">
         <div>
-          <h2 className="text-lg">How to read this receipt</h2>
+          <h2 className="text-subheading">How to read this receipt</h2>
           <p className="mt-2 text-muted">
             Your estimated tax is your assessed value ÷ 1,000 × the {FY} rate: {cents(tax.residentialRateCents.value)} for residential property and {cents(tax.cipRateCents.value)} for commercial, industrial and personal property. (<SourceLink id="dlsRates">State rate table</SourceLink>)
           </p>
@@ -50,7 +50,7 @@ export default function ReceiptPage() {
           </p>
         </div>
         <div>
-          <h2 className="text-lg">What it does not show</h2>
+          <h2 className="text-subheading">What it does not show</h2>
           <p className="mt-2 text-muted">
             It leaves out personal exemptions, abatements, water and sewer charges and interest. Property tax also covers only about {percent(budget.revenue[0].amount / budget.total.value, 0)} of the budget. State aid, fees and reserves pay for the rest, and some of that money is meant for a particular use, such as education aid.
           </p>

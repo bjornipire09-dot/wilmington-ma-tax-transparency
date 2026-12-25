@@ -18,7 +18,7 @@ export function TrendChart({ metric, selected }: { metric: MetricId; selected: s
   return (
     <div>
       <Legend items={[{ label: 'Wilmington', color: COLORS.ink }, { label: selectedName, color: COLORS.accent }, { label: 'Other neighbors', color: COLORS.context }]} />
-      <div className="mt-4 h-[320px]" role="img" aria-label={`Line chart of ${m.short.toLowerCase()} from FY${years[0]} to FY${years.at(-1)} for six communities. The table below has every value.`}>
+      <div className="morph mt-4 h-[320px]" role="img" aria-label={`Line chart of ${m.short.toLowerCase()} from FY${years[0]} to FY${years.at(-1)} for six communities. The table below has every value.`}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={rows} margin={{ top: 8, right: 24, bottom: 0, left: 0 }} accessibilityLayer={false}>
             <CartesianGrid vertical={false} stroke={COLORS.line} />

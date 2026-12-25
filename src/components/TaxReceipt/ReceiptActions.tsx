@@ -1,5 +1,5 @@
-import { Download, Printer, RotateCcw, Share2 } from 'lucide-react'
-import { useState } from 'react'
+import { Check, Download, Printer, RotateCcw, Share2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { FY } from '../../data'
 import { cents } from '../../lib/format'
 import { downloadReceiptPdf } from '../../lib/pdf'
@@ -11,11 +11,19 @@ import { Button } from '../ui'
 export function ReceiptActions({ data, disabled }: { data: ReceiptData; disabled: boolean }) {
   const { reset } = useProperty()
   const [message, setMessage] = useState('')
+  const [done, setDone] = useState<'pdf' | 'share' | null>(null)
+
+  useEffect(() => {
+    if (!done) return
+    const timer = setTimeout(() => setDone(null), 2000)
+    return () => clearTimeout(timer)
+  }, [done])
 
   async function savePdf() {
     try {
       await downloadReceiptPdf(data)
       setMessage('PDF downloaded.')
+      setDone('pdf')
     } catch {
       setMessage('The PDF could not be created. Use Print and choose “Save as PDF” instead.')
     }
@@ -34,6 +42,7 @@ export function ReceiptActions({ data, disabled }: { data: ReceiptData; disabled
     try {
       await navigator.clipboard.writeText(url)
       setMessage('Link copied. It opens this same receipt, including the assessed value.')
+      setDone('share')
     } catch {
       setMessage(`Copy this link: ${url}`)
     }
@@ -42,9 +51,9 @@ export function ReceiptActions({ data, disabled }: { data: ReceiptData; disabled
   return (
     <div className="no-print">
       <div className="grid grid-cols-2 gap-2">
-        <Button variant="primary" onClick={savePdf} disabled={disabled}><Download size={18} aria-hidden /> Download PDF</Button>
+        <Button variant="primary" onClick={savePdf} disabled={disabled}>{done === 'pdf' ? <Check size={18} aria-hidden className="pop" /> : <Download size={18} aria-hidden />} Download PDF</Button>
         <Button onClick={() => window.print()} disabled={disabled}><Printer size={18} aria-hidden /> Print</Button>
-        <Button onClick={share} disabled={disabled}><Share2 size={18} aria-hidden /> Share</Button>
+        <Button onClick={share} disabled={disabled}>{done === 'share' ? <Check size={18} aria-hidden className="pop" /> : <Share2 size={18} aria-hidden />} Share</Button>
         <Button onClick={() => { reset(); setMessage('') }}><RotateCcw size={18} aria-hidden /> Start over</Button>
       </div>
       <p role="status" className="mt-2 min-h-5 text-sm break-words text-muted">{message}</p>

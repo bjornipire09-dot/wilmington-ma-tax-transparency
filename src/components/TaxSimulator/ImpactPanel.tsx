@@ -32,7 +32,7 @@ export function ImpactPanel({ type, assessedValue, officialRateCents, scenarioRa
 
   return (
     <section aria-label={style.title} className="rounded-xl border border-line p-5 sm:p-6">
-      <h3 className="flex items-center gap-2.5 text-lg"><span aria-hidden className={`size-3 rounded-sm ${style.dot}`} />{style.title}</h3>
+      <h2 className="flex items-center gap-2.5 text-subheading"><span aria-hidden className={`size-3 rounded-sm ${style.dot}`} />{style.title}</h2>
       {children && <div className="mt-4">{children}</div>}
       <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5">
         <Item label="Tax rate per $1,000" value={cents(scenarioRateCents)} />
@@ -53,7 +53,7 @@ function Item({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-0.5 text-xl font-semibold tracking-tight sm:text-2xl">{value}</dd>
+      <dd className="mt-0.5 text-stat font-semibold">{value}</dd>
     </div>
   )
 }
@@ -63,7 +63,7 @@ function Bar({ label, value, width, className, track }: { label: string; value: 
     <div>
       <div className="flex justify-between"><span className="text-muted">{label}</span><span className="font-semibold">{value}</span></div>
       <div className={`mt-1 h-2.5 rounded-r-sm ${track}`}>
-        <div className={`h-full rounded-r-sm transition-[width] duration-150 ${className}`} style={{ width: `${width}%` }} />
+        <div className={`h-full rounded-r-sm ${className}`} style={{ width: `${width}%` }} />
       </div>
     </div>
   )
