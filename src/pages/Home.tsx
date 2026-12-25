@@ -16,7 +16,7 @@ import { FY, levyBase, officialClassification as official, PRIOR_FY, townData, w
 import { cents, dollars, signedDollars } from '../lib/format'
 import { useHomes } from '../lib/homes'
 import { useGlide, useIntro, useSeen } from '../lib/motion'
-import { useOpenReceipt, useProperty } from '../lib/property'
+import { useProperty } from '../lib/property'
 import { buildReceipt } from '../lib/receipt'
 import { href } from '../lib/router'
 
@@ -123,15 +123,19 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
 function FindHome() {
   const { ref, seen } = useSeen<HTMLElement>()
   const { data } = useHomes(seen)
-  const openReceipt = useOpenReceipt()
+  const { chooseHome } = useProperty()
   return (
     <section ref={ref} className="on-dark" aria-labelledby="home-find">
       <Container className="grid items-center gap-x-14 gap-y-6 py-14 lg:grid-cols-[1fr_1.1fr] lg:py-0">
         <div className="space-y-5 lg:py-24">
           <SectionHeading id="home-find" title="Find any home in Wilmington">
-            <p>Each point is a home, brighter where values are higher. Pick yours to open its tax receipt, then compare it with similar homes or check its market price on Zillow.</p>
+            <p>Each point is a home, brighter where values are higher. Pick yours to see its assessed value and estimated tax, how it compares with similar homes, and its market price on Zillow.</p>
           </SectionHeading>
-          <div className="relative z-20"><AddressSearch label="Street address" onSelect={openReceipt} /></div>
+          <div className="relative z-20"><AddressSearch label="Street address" onSelect={(h) => {
+            // The receipt is filled in too, so it is ready when they get to it.
+            chooseHome(h)
+            window.location.hash = href('homes', { home: h.id, section: 'home-details' })
+          }} /></div>
           <PrivacyNote />
           <ButtonLink href={href('homes')}>Explore the full map</ButtonLink>
         </div>

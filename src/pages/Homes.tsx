@@ -50,7 +50,7 @@ export default function Homes() {
         <div className="on-dark flex h-[34rem] flex-col overflow-hidden rounded-xl lg:sticky lg:top-24 lg:h-[min(46rem,calc(100vh-8rem))]">
           {data ? <HomeMap data={data} selected={home} saved={saved} onSelect={openReceipt} className="flex h-full flex-col" /> : <p className="m-auto text-muted">{failed ? 'Map not available' : 'Loading the map…'}</p>}
         </div>
-        <div ref={result} className="scroll-mt-20">
+        <div ref={result} id="home-details" className="scroll-mt-20">
           {data && home ? <div key={home.id} className="swap"><HomeCard home={home} data={data} /></div> : (
             <div className="rounded-xl border border-line p-6 sm:p-8">
               <h2 className="text-heading">{id && data ? 'That address is not in the records' : 'Every point is a home'}</h2>
