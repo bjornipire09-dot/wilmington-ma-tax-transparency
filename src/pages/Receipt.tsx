@@ -31,7 +31,7 @@ export default function ReceiptPage() {
           <PresetPicker />
           <div>
             <ValueField type={p.type} label="Assessed value" />
-            <p className="mt-2 text-sm leading-relaxed text-muted">{p.home ? <>{p.home.label}, {HOME_VALUE_YEAR} assessed value. If your bill shows a different value, enter that. <TextLink href={href('homes', { home: p.home.id })}>Compare or save this home</TextLink>{p.home.taxClass === 'residential' && <> or <TextLink href={zillowUrl(p.home)}>see it on Zillow</TextLink></>}</> : <>{preset.note} <TextLink href={href('homes')}>Look up an address</TextLink></>}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{p.home ? <>{p.home.label}, {HOME_VALUE_YEAR} assessed value, the newest the town has published for each home. If your {FY} bill shows a different one, type it in. <TextLink href={href('homes', { home: p.home.id })}>Compare or save this home</TextLink>{p.home.taxClass === 'residential' && <> or <TextLink href={zillowUrl(p.home)}>see it on Zillow</TextLink></>}</> : <>{preset.note} <TextLink href={href('homes')}>Look up an address</TextLink></>}</p>
           </div>
           <div>
             <p className="mb-1.5 text-sm font-semibold">Show my tax</p>

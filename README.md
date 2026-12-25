@@ -71,7 +71,7 @@ At the approved shift of 1.75 this gives a factor of 0.757503 and rates of $11.6
 - Spending detail is the Town Manager's **recommended** $157,191,688. Town Meeting reportedly approved $157,549,108. No official department schedule for that total was found online.
 - The Shawsheen Tech figure is a budget allowance, not the final assessment.
 - The published department amounts add up to $1 more than the published total because of rounding in the book.
-- Property values are FY2026, the latest single-property records the state has released. MassGIS labels the file FY2025, but its averages and totals match the state's FY2026 figures. FY2027 values are in the assessors' online database.
+- Property values are FY2026, the newest published for single properties as of December 25, 2026. MassGIS labels the file FY2025, but its averages and totals match the state's FY2026 figures. The assessors' online database (gis.vgsi.com/wilmingtonma) also still showed FY2026, and 15 sampled properties matched it exactly.
 - The small-business preset ($1,000,000) is an example, not an official figure.
 
 ## Updating for a new fiscal year

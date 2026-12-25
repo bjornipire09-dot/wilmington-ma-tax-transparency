@@ -45,7 +45,7 @@ export function HomeCard({ home, data }: { home: Home; data: HomesData }) {
         </div>
       </dl>
       <p className="mt-4 text-sm leading-relaxed text-muted">
-        This is the {FY} rate applied to the {data.valueYear} value, the latest the state has released for single properties. The average single-family value rose 1.4% for {FY}. For the exact figure, see your bill or the <TextLink href="https://gis.vgsi.com/wilmingtonma/">assessors’ online database</TextLink>.
+        This is the {FY} rate applied to the {data.valueYear} value, the newest published for individual homes, including in the town’s own <TextLink href="https://gis.vgsi.com/wilmingtonma/">assessors’ database</TextLink>. The average single-family value rose 1.4% for {FY}, so your bill may differ a little.
       </p>
 
       <Button variant="primary" className="mt-5 w-full sm:w-auto" onClick={() => { openReceipt(home) }}>

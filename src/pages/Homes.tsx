@@ -4,7 +4,7 @@ import { HomeCard } from '../components/Homes/HomeCard'
 import { HomeMap } from '../components/Homes/HomeMap'
 import { PrivacyNote } from '../components/Homes/PrivacyNote'
 import { SavedHomes } from '../components/Homes/SavedHomes'
-import { Button, Container, PageHeader, SectionHeading, SourceLink } from '../components/ui'
+import { Button, Container, PageHeader, SectionHeading, SourceLink, TextLink } from '../components/ui'
 import type { Home } from '../calculations/homes'
 import { FY } from '../data'
 import { integer } from '../lib/format'
@@ -67,7 +67,7 @@ export default function Homes() {
         <SectionHeading id="records" title="About these records" />
         <ul className="mt-4 max-w-text list-disc space-y-2 pl-5 leading-relaxed text-muted">
           <li>Values come from the assessors’ records that Wilmington supplies to the state, published by <SourceLink id="massgisParcels">MassGIS</SourceLink>. They are public. Owner names and sale records are left out of this site.</li>
-          <li>The state labels the file FY2025, but its average single-family value and residential total match the official FY2026 figures to within 0.1%, so they are shown here as FY2026.</li>
+          <li>The state labels the file FY2025, but its average single-family value and residential total match the official FY2026 figures to within 0.1%, so they are shown here as FY2026. On December 25, 2026 the town’s <TextLink href="https://gis.vgsi.com/wilmingtonma/">own database</TextLink> also still showed FY2026, and a sample of 15 homes matched exactly.</li>
           <li>Vacant land, public property and anything without a street number are not included. A few addresses have more than one record, and each is listed.</li>
           <li>Building area and year built are as recorded and can be out of date. Some condominiums have price limits in their deeds, so their assessed value can be well below market estimates.</li>
           <li>Comparisons use size, age and type only. They are not an appraisal.</li>
