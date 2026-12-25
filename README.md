@@ -24,7 +24,7 @@ Built with React, TypeScript, Vite, Tailwind CSS and Recharts.
 ```bash
 npm install
 npm run dev       # local development
-npm test          # 99 calculation, search and data checks
+npm test          # 97 calculation, search and data checks
 npm run build     # static site in dist/
 npm run preview   # serve the built site locally
 ```

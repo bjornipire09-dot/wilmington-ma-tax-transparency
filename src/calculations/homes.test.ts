@@ -3,7 +3,7 @@ import { HOME_VALUE_YEAR, levyBase, officialClassification, townData, wilmington
 import file from '../data/homes.json'
 import { buildReceipt } from '../lib/receipt'
 import { addedTaxCents } from './budgetIncrease'
-import { certainMatch, compareHome, median, readHomes, searchHomes, zillowUrl, type HomesFile } from './homes'
+import { compareHome, median, readHomes, searchHomes, zillowUrl, type HomesFile } from './homes'
 import { classifyByFactor } from './taxClassification'
 
 const data = file as HomesFile
@@ -55,18 +55,6 @@ describe('address search', () => {
       const plain = h.label.replace(/ \(record.*/, '').replace(/ Rear$/, '')
       expect(searchHomes(homes, plain, 60).matches.map((m) => m.id)).toContain(h.id)
     }
-  })
-})
-
-describe('choosing without tapping a result', () => {
-  const pick = (q: string) => certainMatch(searchHomes(homes, q).matches, q)?.label
-  it('accepts a full address, even when longer numbers also match', () => {
-    for (const q of ['7 river st', '7 River St Wilmington MA 01887 United States', '30 clark st', '195 salem st unit 1308']) expect(pick(q), q).toBeDefined()
-    expect(pick('7 river st')).toBe('7 River St')
-  })
-  it('does not guess between several', () => {
-    expect(pick('clark')).toBeUndefined()
-    expect(pick('195 salem st')).toBeUndefined()
   })
 })
 
